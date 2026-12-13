@@ -746,6 +746,77 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 @media (max-width:640px){.ben-bh{font-size:21px}.ben-p{font-size:14.5px;line-height:1.42}.ben-b{padding:20px 20px;gap:10px}}
 @media (max-width:360px){.ben-bh{font-size:19px}.ben-p{font-size:13px;line-height:1.38}.ben-b{padding:16px 18px;gap:8px}}
 </style>
+<style id="steps-css">
+#kak .wrap{position:relative;z-index:1}
+.stg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px;margin:22px 0 8px}
+.stc{position:relative;container-type:inline-size;display:grid;grid-template-columns:40% 60%;min-height:330px;border-radius:28px;box-shadow:0 44px 80px -44px rgba(0,0,0,.85)}
+.stc.rv{grid-template-columns:62% 38%}
+.stc>.ben-bg{z-index:0}
+.stc.s1>.ben-bg::before{left:-20%;right:auto;bottom:-35%;width:80%}
+.stc.s2>.ben-bg::before{left:-25%;right:auto;top:-10%;bottom:auto;width:80%;background:radial-gradient(closest-side,rgba(255,122,26,.3),transparent)}
+.st-v{position:relative;z-index:1;min-height:100%}
+.st-t{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:30px 28px 30px 6px}
+.rv .st-t{padding:30px 6px 30px 28px}
+.st-t .h3{margin:0;font:800 clamp(20px,5cqw,27px)/1.1 Manrope,sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.st-t .p{margin:0;font:500 clamp(13.5px,3cqw,16px)/1.5 Manrope,sans-serif;color:#A9A29B}
+.st-t .p b{font-weight:700;color:#fff}
+.st-mk{white-space:nowrap;padding:1px 8px;border-radius:8px;font-weight:800;color:#FF9A4D;background:rgba(255,122,26,.16);box-shadow:inset 0 0 0 1px rgba(255,122,26,.35);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.st-pill{display:inline-flex;align-self:flex-start;align-items:center;gap:9px;margin-top:2px;padding:11px 18px;border-radius:999px;font:800 clamp(13px,2.8cqw,15px)/1 Manrope,sans-serif;color:#141210;background:linear-gradient(180deg,#FFA35E,#FF7A1A);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 30px -12px rgba(255,122,26,.75)}
+.st-pill svg{width:17px;height:17px;flex:none}
+/* значок «шаг» */
+.st-b{position:absolute;z-index:5;display:grid;place-items:center;align-content:center;width:clamp(74px,19cqw,100px);aspect-ratio:1;border-radius:50%;color:#2A1404;background:radial-gradient(circle at 32% 26%,#FFE0C2 0 8%,#FFB070 30%,#FF7A1A 62%,#C24E05 100%);box-shadow:inset 0 0 0 5px rgba(255,214,176,.55),inset 0 0 0 7px rgba(150,60,0,.35),inset 0 -8px 14px rgba(120,40,0,.35),0 18px 30px -10px rgba(0,0,0,.7),0 0 34px -6px rgba(255,122,26,.6);animation:benBob 6s ease-in-out infinite;rotate:var(--r,-8deg)}
+.st-b b{font:900 clamp(34px,9cqw,46px)/.9 Manrope,sans-serif;letter-spacing:-.05em;text-shadow:0 1px 0 rgba(255,230,205,.6)}
+.st-b i{margin-top:3px;font:800 clamp(9px,2.2cqw,11px)/1 Manrope,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+/* 1 — фото */
+.s1 .st-v{overflow:hidden;border-radius:28px 0 0 28px}
+.st-ph{position:absolute;left:50%;top:5%;width:auto;max-width:none;height:122%;translate:-50% 0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.s1 .st-v::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,rgba(21,19,18,.85))}
+.s1 .st-b{left:4%;bottom:6%;--r:-10deg}
+.s1 .bo{width:14cqw;right:-2%;bottom:22%;--r:12deg;animation-delay:-2s}
+/* 2 — ордера */
+.st-o{position:absolute;z-index:2;width:84%;padding:12px 14px;border-radius:16px;font:600 clamp(10.5px,2.5cqw,13px)/1.35 Manrope,sans-serif;color:#CFC8C1;background:linear-gradient(180deg,rgba(52,46,42,.96),rgba(30,27,25,.96));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 30px -14px rgba(0,0,0,.8);animation:benBob 6s ease-in-out infinite;rotate:var(--r)}
+.st-o span{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-weight:800;color:#fff}
+.st-o span::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 8px #3DDC84}
+.st-o i{font-style:normal}.st-o em{font-style:normal;font-weight:800;color:#FF9A4D}
+.st-o.o1{left:-4%;top:19%;--r:-7deg;z-index:1;opacity:.8}
+.st-o.o2{left:14%;top:43%;--r:5deg;animation-delay:-2s}
+.st-o.o3{left:0%;top:67%;--r:-3deg;z-index:3;animation-delay:-4s}
+.s2 .st-b{right:-2%;top:-8%;--r:9deg}
+.st-mer{position:absolute;z-index:4;left:4%;top:5%;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;font:800 clamp(11px,2.6cqw,13px)/1 Manrope,sans-serif;color:#141210;background:#fff;box-shadow:0 14px 24px -10px rgba(0,0,0,.7);animation:benBob 6s ease-in-out infinite -3s}
+.st-mer svg{width:15px;height:15px;color:#16A34A}
+/* 3 — телефон */
+.s3 .st-v{overflow:hidden;border-radius:0 28px 28px 0}
+.st-phone{position:absolute;left:14%;top:15%;width:96%;aspect-ratio:9/17;padding:9px;border-radius:26px;background:#0A0909;box-shadow:inset 0 0 0 2px #2C2724,0 30px 50px -16px rgba(0,0,0,.9);rotate:6deg}
+.st-scr{height:100%;overflow:hidden;border-radius:18px;padding:22px 10px 10px;font:600 clamp(8px,2cqw,10.5px)/1.3 Manrope,sans-serif;color:#8E8780;background:linear-gradient(180deg,#191614,#121010)}
+.st-scr>b{display:block;margin-bottom:8px;font-size:1.25em;color:#fff}
+.st-tabs{display:flex;gap:6px;margin-bottom:8px}
+.st-tabs i{flex:1;padding:4px 0;border-radius:6px;font-style:normal;font-weight:800;text-align:center;background:#262220}
+.st-tabs i:first-child{color:#141210;background:#3DDC84}
+.st-row{display:grid;gap:2px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.st-row strong{color:#fff;font-weight:800}
+.st-row em{font-style:normal;font-size:1.3em;font-weight:800;color:#FF9A4D}
+.s3 .st-b{left:-2%;top:5%;--r:-8deg}
+.s3 .bo{width:13cqw;left:2%;bottom:5%;z-index:3;--r:-10deg;animation-delay:-3s;opacity:.95}
+/* 4 — заработок */
+.s4{grid-template-columns:62% 38%;grid-template-rows:auto 1fr}
+.st-band{grid-column:1/-1;position:relative;z-index:3;margin:26px 22% 0 0;padding:16px 22px 16px 28px;border-radius:0 20px 20px 0;color:#141210;background:linear-gradient(100deg,#FFA35E,#FF7A1A 60%,#F06A0E);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 20px 40px -16px rgba(255,122,26,.7)}
+.st-band small{display:block;font:700 clamp(13px,3cqw,16px)/1.2 Manrope,sans-serif}
+.st-band strong{display:block;margin-top:2px;font:900 clamp(25px,7.2cqw,40px)/1 Manrope,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.st-band strong span{font-size:.5em;font-weight:700;letter-spacing:0}
+.s4 .st-t{padding-top:18px}
+.s4 .st-b{right:5%;top:12px;--r:10deg}
+.st-n{position:absolute;z-index:2;right:-5%;width:104%;padding:11px 14px;border-radius:16px;font:600 clamp(10px,2.4cqw,12px)/1.2 Manrope,sans-serif;color:#8E8780;background:linear-gradient(180deg,rgba(52,46,42,.96),rgba(30,27,25,.96));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 30px -14px rgba(0,0,0,.8);animation:benBob 6s ease-in-out infinite;rotate:var(--r)}
+.st-n b{display:block;margin-top:3px;font:900 clamp(16px,4.4cqw,22px)/1 Manrope,sans-serif;letter-spacing:-.03em;color:#3DDC84}
+.st-n.n1{top:12%;--r:4deg}
+.st-n.n2{top:46%;right:2%;--r:-5deg;animation-delay:-3s}
+.s4 .bo{width:14cqw;right:4%;bottom:4%;--r:8deg;animation-delay:-1.5s}
+@media (prefers-reduced-motion:reduce){.st-b,.st-o,.st-n,.st-mer{animation:none}}
+@media (max-width:980px){.stg{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
+@media (max-width:640px){.stg{gap:34px;margin-top:10px}.stc{min-height:0;border-radius:24px}.stc>.ben-bg{clip-path:inset(0 round 24px)}.s1 .st-v{border-radius:24px 0 0 24px}.s3 .st-v{border-radius:0 24px 24px 0}
+.st-t{gap:10px;padding:24px 18px 24px 4px}.rv .st-t{padding:24px 4px 24px 18px}.s4 .st-t{padding-top:16px}.st-band{margin-top:22px;padding:14px 16px 14px 18px}.st-pill{padding:10px 14px}}
+@media (max-width:640px){.s2 .st-b{right:auto;left:-4%;top:-7%;--r:-9deg}.st-o{width:100%;padding:9px 10px;border-radius:13px;font-size:10.5px}.st-o.o2{display:none}.st-o.o1{left:-3%;top:22%}.st-o.o3{left:4%;top:52%}.st-mer{left:auto;right:2%;top:auto;bottom:5%}.st-o i{display:none}}
+@media (max-width:370px){.st-t .p{font-size:13px}}
+</style>
 </head>
 <body>
 <div class="root" data-ref="setRoot">
@@ -958,29 +1029,65 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <section id="kak" class="s dark">
 <div class="dots" aria-hidden="true"></div>
 <div class="wrap">
-<div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Обучу тебя в 5 шагов</h2></div>
-<div class="g2">
-<div class="dcard step">
-<span class="num">1</span>
-<h3 class="h3">Заявка и созвон</h3>
-<p class="p">Мурад отвечает на вопросы и помогает выбрать тариф под ваш опыт и депозит.</p>
-</div><div class="dcard step">
-<span class="num">2</span>
-<h3 class="h3">Помощь от нас&nbsp;</h3>
-<p class="p">Получаешь уроки с бесконечным доступом. <b>Новичков встречает куратор и регистрирует</b><br><b>биржи</b> и все нужные аккаунты вместе с тобой. Если нужно</p>
-</div><div class="dcard step">
-<span class="num">3</span>
-<h3 class="h3">Биржи и верификация</h3>
-<p class="p">Подбираем биржи под твою ситуацию. Через 3 дня у тебя будет мейкер с ЗАЛОГОМ ИЛИ БЕЗ на выбор</p>
-</div><div class="dcard step">
-<span class="num">4</span>
-<h3 class="h3">Первые прибыльные сделки</h3>
-<p class="p">НАчинаешь практику уже через 2 недели после старта обучени.Начнешь своершасть свои прибыльные сделки и зарабатывать</p>
-</div><div class="dcard step wide">
-<span class="num">5</span>
-<h3 class="h3">Связки и рост</h3>
-<p class="p">Получаешь все связки по РФ, международке и уникальные решения от нашей команды. Ты получишь уже готовые решения и научишься находить такие сам в будущем</p>
+<div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Обучу тебя в&nbsp;4&nbsp;шага</h2></div>
+<div class="stg">
+<article class="stc s1">
+<div class="ben-bg" aria-hidden="true"></div>
+<div class="st-v" aria-hidden="true">
+<img width="832" height="1549" src="img/g4.webp" alt="" class="st-ph" loading="lazy" decoding="async">
+<img width="301" height="337" src="img/f-unlock.webp" alt="" class="bo" loading="lazy">
+<span class="st-b"><b>1</b><i>шаг</i></span>
 </div>
+<div class="st-t">
+<h3 class="h3">Начинаешь обучение</h3>
+<p class="p">Получаешь <b>доступ к&nbsp;урокам навсегда</b>. Если ты с&nbsp;нуля, <b>куратор поможет зарегистрироваться</b> на&nbsp;биржах и&nbsp;настроить нужные аккаунты. Нужна помощь со&nbsp;стартом?</p>
+<span class="st-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Созвонимся один на&nbsp;один</span>
+</div>
+</article>
+<article class="stc s2">
+<div class="ben-bg" aria-hidden="true"></div>
+<div class="st-v" aria-hidden="true">
+<div class="st-o o1"><span>Bybit P2P</span>Новый ордер<i> №3954884</i><br>Сумма: <em>18&nbsp;135&nbsp;₽</em></div>
+<div class="st-o o2"><span>HTX P2P</span>Новый ордер<i> №4848339</i><br>Сумма: <em>23&nbsp;000&nbsp;₽</em></div>
+<div class="st-o o3"><span>Bybit P2P</span>Ордер завершён<i> №8893858</i><br>Сумма: <em>41&nbsp;500&nbsp;₽</em></div>
+<span class="st-mer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Мерчант</span>
+<span class="st-b"><b>2</b><i>шаг</i></span>
+</div>
+<div class="st-t">
+<h3 class="h3">Готовишь аккаунты к&nbsp;сделкам</h3>
+<p class="p">Проводишь первые сделки и&nbsp;собираешь статистику. Разбираешься, как получить <span class="st-mk">статус мерчанта</span> и&nbsp;выставлять свои объявления. <b>К&nbsp;концу этого шага у&nbsp;тебя всё готово для работы на&nbsp;биржах.</b></p>
+</div>
+</article>
+<article class="stc s3 rv">
+<div class="ben-bg" aria-hidden="true"></div>
+<div class="st-t">
+<h3 class="h3">Отрабатываешь связки на&nbsp;практике</h3>
+<p class="p">Приезжаешь на&nbsp;практику <b>в&nbsp;Москву или Махачкалу</b>. Я&nbsp;и&nbsp;кураторы разбираем с&nbsp;тобой <b>сделки без карт</b> и&nbsp;показываем, как работать с&nbsp;картами с&nbsp;учётом риска блокировок. <b>Не&nbsp;можешь приехать? Те&nbsp;же связки отрабатываешь онлайн.</b></p>
+</div>
+<div class="st-v" aria-hidden="true">
+<div class="st-phone"><div class="st-scr"><b>P2P Trading</b><div class="st-tabs"><i>Buy</i><i>Sell</i></div>
+<div class="st-row"><strong>Merchant ✓</strong><em>82,40 ₽</em>USDT · 1&nbsp;335 сделок</div>
+<div class="st-row"><strong>Kratos ✓</strong><em>82,55 ₽</em>USDT · 947 сделок</div>
+<div class="st-row"><strong>Shushan</strong><em>82,61 ₽</em>USDT · 512 сделок</div>
+<div class="st-row"><strong>P2P Pro</strong><em>82,70 ₽</em>USDT · 388 сделок</div>
+</div></div>
+<span class="st-b"><b>3</b><i>шаг</i></span>
+</div>
+</article>
+<article class="stc s4">
+<div class="ben-bg" aria-hidden="true"></div>
+<div class="st-band"><small>Выходишь на</small><strong>5&nbsp;000–30&nbsp;000&nbsp;₽<span>&nbsp;/&nbsp;день</span></strong></div>
+<span class="st-b" aria-hidden="true"><b>4</b><i>шаг</i></span>
+<div class="st-t">
+<h3 class="h3">Выходишь на&nbsp;самостоятельный заработок</h3>
+<p class="p">Проводишь сделки сам и&nbsp;работаешь над тем, чтобы выйти на&nbsp;<b>5–30&nbsp;тысяч&nbsp;₽ в&nbsp;день</b>. Застрял? Пишешь в&nbsp;чат. Разбираем твою сделку и&nbsp;говорим, что поправить. <b>Помогаем, пока не&nbsp;сможешь работать сам.</b></p>
+</div>
+<div class="st-v" aria-hidden="true">
+<div class="st-n n1">Пополнение · 14:02<b>+10&nbsp;000&nbsp;₽</b></div>
+<div class="st-n n2">Пополнение · 18:47<b>+30&nbsp;000&nbsp;₽</b></div>
+<img width="301" height="282" src="img/f-chat.webp" alt="" class="bo" loading="lazy">
+</div>
+</article>
 </div>
 <div class="ctarow"><a href="#tarify" class="cta"><span>Хочу обучиться</span><span class="cta-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8 9.6 18 19.5 6.5"></path></svg></span></a></div>
 </div>
@@ -1189,6 +1296,6 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 </div>
 </footer>
 </div>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>

@@ -213,7 +213,7 @@
   // ---------- Появление блоков при прокрутке (только телефон) ----------
   var mq = window.matchMedia('(max-width: 640px) and (prefers-reduced-motion: no-preference)');
   var anims = null, live = [], raf = 0;
-  var SEL = '.mlogo,.hc-pre,.ttl-a,.ttl-r,.hc-text,.hc-facts,.hc-cta,.hp-ig,.h2,.lead,.ctarow>*,.who-p>img,.who-t>*,.get-v>.big,.get>.h3,.get>.p,.bens>.ben,.playbtn,.ohead>*,.case>*,.step>*,.oq,.orow .h3,.orow .p,.mod>*,.tvis>.coin,.tbody>*,.tfoot>*,.guar>*,.q-left>.dcard>*,.a-photo>img,.a-grid .ghost,.faq summary,.ftr .wrap>*';
+  var SEL = '.mlogo,.hc-pre,.ttl-a,.ttl-r,.hc-text,.hc-facts,.hc-cta,.hp-ig,.h2,.lead,.ctarow>*,.who-p>img,.who-t>*,.get-v>.big,.get>.h3,.get>.p,.bens>.ben,.playbtn,.ohead>*,.case>*,.step>*,.stc,.oq,.orow .h3,.orow .p,.mod>*,.tvis>.coin,.tbody>*,.tfoot>*,.guar>*,.q-left>.dcard>*,.a-photo>img,.a-grid .ghost,.faq summary,.ftr .wrap>*';
   var DELAY = { mlogo: 300, 'hc-cta': 350, 'hp-ig': 150 };
   function check() {
     raf = 0; if (!anims) return;
