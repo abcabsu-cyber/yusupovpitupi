@@ -861,10 +861,10 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <style id="tarify-css">
 #tarify{--cw:min(392px,76vw)}
 #tarify .tlead{max-width:520px;margin-left:auto;margin-right:auto;font-size:14px;line-height:1.5;color:#8A8A90}
-#tarify .tscroll{position:relative;overflow-x:auto;overflow-y:hidden;margin:0 calc(50% - 50vw);padding:34px 0 18px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#tarify .tscroll{position:relative;overflow-x:auto;overflow-y:hidden;margin:0 calc(50% - 50vw);padding:34px 0 18px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 #tarify .tscroll::-webkit-scrollbar{display:none}
 #tarify .tgrid{display:flex;gap:18px;width:max-content;grid-template-columns:none;padding:0 calc(50vw - var(--cw)/2);align-items:stretch}
-#tarify .tcard{flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;border:0;border-radius:28px;overflow:hidden;cursor:default;transform:scale(calc(1 - var(--d,0)*.06));transform-origin:var(--o,50%) 50%;opacity:calc(1 - var(--d,0)*.45);filter:saturate(calc(1 - var(--d,0)*.6));will-change:transform}
+#tarify .tcard{flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;border:0;border-radius:28px;overflow:hidden;cursor:default;transform:scale(calc(1 - var(--d,0)*.1));transform-origin:var(--o,50%) 50%;will-change:transform}
 #tarify .tcard.side{cursor:pointer}
 #tarify .tcard.side *{pointer-events:none}
 #tarify .tvis{height:200px;overflow:hidden}
@@ -1389,6 +1389,6 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 </div>
 </footer>
 </div>
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>

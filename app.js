@@ -260,7 +260,9 @@
       upd(); go(cur, true);
       sc.addEventListener('click', function stop(ev) { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
     });
-    window.addEventListener('resize', function () { go(cur < 0 ? 1 : cur, false); upd(); });
+    var lastW = window.innerWidth;
+    // Safari прячет адресную строку при прокрутке — это тоже resize; выравниваем только при смене ширины
+    window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; go(cur < 0 ? 1 : cur, false); upd(); });
     go(1, false); upd();
   })();
 
@@ -280,7 +282,8 @@
         size(m, Math.max(MIN, Math.floor(lo * 4) / 4));
       });
     }
-    function later() { clearTimeout(t); t = setTimeout(fit, 150); }
+    var lastW = window.innerWidth;
+    function later() { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(t); t = setTimeout(fit, 150); }
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener('resize', later);
