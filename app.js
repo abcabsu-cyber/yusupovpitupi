@@ -210,6 +210,60 @@
   }
   document.querySelectorAll('.lead-form').forEach(initForm);
 
+  // ---------- Тарифы: карусель с соседями по краям ----------
+  (function () {
+    var sc = document.querySelector('#tarify .tscroll');
+    if (!sc) return;
+    var cards = [].slice.call(sc.querySelectorAll('.tcard'));
+    var dots = [].slice.call(document.querySelectorAll('#tarify .tdots button'));
+    var cur = -1, raf = 0, drag = null;
+    function center(k) { return k.offsetLeft + k.offsetWidth / 2; }
+    function upd() {
+      raf = 0;
+      var c = sc.scrollLeft + sc.clientWidth / 2, best = 0, bd = Infinity;
+      cards.forEach(function (k, i) {
+        var dist = Math.abs(center(k) - c);
+        k.style.setProperty('--d', Math.min(1, dist / (k.offsetWidth + 18)).toFixed(3));
+        k.style.setProperty('--o', center(k) < c ? '100%' : '0%');
+        if (dist < bd) { bd = dist; best = i; }
+      });
+      if (best === cur) return;
+      cur = best;
+      dots.forEach(function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+      cards.forEach(function (k, i) { k.classList.toggle('side', i !== cur); });
+    }
+    function go(i, smooth) {
+      var k = cards[i]; if (!k) return;
+      sc.scrollTo({ left: center(k) - sc.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
+    }
+    sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    dots.forEach(function (b, i) { b.addEventListener('click', function () { go(i, true); }); });
+    cards.forEach(function (k, i) {
+      k.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i, true); } }, true);
+    });
+    // перетаскивание мышью на компьютере
+    sc.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, l: sc.scrollLeft, moved: false };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; sc.classList.add('drag'); }
+      if (drag.moved) sc.scrollLeft = drag.l - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      var moved = drag.moved; drag = null;
+      if (!moved) return;
+      sc.classList.remove('drag');
+      upd(); go(cur, true);
+      sc.addEventListener('click', function stop(ev) { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
+    });
+    window.addEventListener('resize', function () { go(cur < 0 ? 1 : cur, false); upd(); });
+    go(1, false); upd();
+  })();
+
   // ---------- Программа: карточки одной высоты, короткие чуть крупнее шрифтом ----------
   (function () {
     var mods = [].slice.call(document.querySelectorAll('#programma .mod'));
@@ -255,7 +309,7 @@
     root.querySelectorAll(SEL).forEach(function (el) {
       if (el.closest('#MODAL,#MENU')) return;
       // Внутри горизонтальной ленты сдвиг по вертикали растягивает ленту, и карточки начинают «гулять» под пальцем — анимируем ленту целиком.
-      var tr = el.closest('.track'); if (tr) { if (anims.has(tr)) return; el = tr; }
+      var tr = el.closest('.track,.tscroll'); if (tr) { if (anims.has(tr)) return; el = tr; }
       var d = Object.keys(DELAY).find(function (k) { return el.classList.contains(k); });
       var a = el.animate([{ opacity: 0, translate: '0 100px' }, { opacity: 1, translate: '0 0' }], { duration: 1150, delay: d ? DELAY[d] : 0, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
       a.pause(); anims.set(el, a);
