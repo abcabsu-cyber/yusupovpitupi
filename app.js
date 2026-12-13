@@ -6,7 +6,7 @@
       var f = card.querySelector('.ben-f'), b = card.querySelector('.ben-b');
       card.classList.toggle('on', on);
       if ('inert' in f) { f.inert = on; b.inert = !on; } else { b.setAttribute('aria-hidden', on ? 'false' : 'true'); f.setAttribute('aria-hidden', on ? 'true' : 'false'); }
-      var btn = (on ? b : f).querySelector('.ben-btn');
+      var btn = on ? b : f.querySelector('.ben-btn');
       if (btn && card.contains(document.activeElement)) setTimeout(function () { try { btn.focus({ preventScroll: true }); } catch (e) {} }, 50);
     }
     var cards = document.querySelectorAll('.ben');
@@ -14,6 +14,10 @@
     document.addEventListener('click', function (e) {
       var card = e.target && e.target.closest ? e.target.closest('.ben') : null;
       if (card) set(card, !card.classList.contains('on'));
+    });
+    document.addEventListener('keydown', function (e) {
+      var b = e.target && e.target.classList && e.target.classList.contains('ben-b') ? e.target : null;
+      if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); set(b.closest('.ben'), false); }
     });
   })();
 
