@@ -166,10 +166,23 @@
   }
   document.querySelectorAll('.lead-form').forEach(initForm);
 
+  // ---------- Карточки «Что ты получишь»: переворот ----------
+  document.querySelectorAll('.ben').forEach(function (card) {
+    var f = card.querySelector('.ben-f'), b = card.querySelector('.ben-b');
+    function set(on) {
+      card.classList.toggle('on', on);
+      if ('inert' in f) { f.inert = on; b.inert = !on; } else { b.setAttribute('aria-hidden', on ? 'false' : 'true'); }
+      var btn = (on ? b : f).querySelector('.ben-btn');
+      if (btn && card.contains(document.activeElement)) setTimeout(function () { btn.focus({ preventScroll: true }); }, 50);
+    }
+    set(false);
+    card.addEventListener('click', function () { set(!card.classList.contains('on')); });
+  });
+
   // ---------- Появление блоков при прокрутке (только телефон) ----------
   var mq = window.matchMedia('(max-width: 640px) and (prefers-reduced-motion: no-preference)');
   var anims = null, live = [], raf = 0;
-  var SEL = '.mlogo,.hc-pre,.ttl-a,.ttl-r,.hc-text,.hc-facts,.hc-cta,.hp-ig,.h2,.lead,.ctarow>*,.who-p>img,.who-t>*,.get-v>.big,.get>.h3,.get>.p,.playbtn,.ohead>*,.case>*,.step>*,.oq,.orow .h3,.orow .p,.mod>*,.tvis>.coin,.tbody>*,.tfoot>*,.guar>*,.q-left>.dcard>*,.a-photo>img,.a-grid .ghost,.faq summary,.ftr .wrap>*';
+  var SEL = '.mlogo,.hc-pre,.ttl-a,.ttl-r,.hc-text,.hc-facts,.hc-cta,.hp-ig,.h2,.lead,.ctarow>*,.who-p>img,.who-t>*,.get-v>.big,.get>.h3,.get>.p,.bens>.ben,.playbtn,.ohead>*,.case>*,.step>*,.oq,.orow .h3,.orow .p,.mod>*,.tvis>.coin,.tbody>*,.tfoot>*,.guar>*,.q-left>.dcard>*,.a-photo>img,.a-grid .ghost,.faq summary,.ftr .wrap>*';
   var DELAY = { mlogo: 300, 'hc-cta': 350, 'hp-ig': 150 };
   function check() {
     raf = 0; if (!anims) return;

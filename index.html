@@ -659,6 +659,46 @@ html{scroll-behavior:smooth}
 .af .snd-err{margin:0;padding:12px 14px;border-radius:10px;background:#FDECEA;color:#A3261A;font:500 14px/1.45 Manrope,sans-serif}
 .af .sub:disabled{opacity:.6;cursor:wait}
 </style>
+<style id="ben-css">
+.bens-s{overflow:hidden}
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:12px 0 8px}
+.ben{position:relative;aspect-ratio:1.42/1;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ben-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,1,.36,1)}
+.ben.on .ben-in{transform:rotateY(180deg)}
+.ben-f,.ben-b{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ben-f{box-shadow:0 44px 80px -44px rgba(0,0,0,.85)}
+.ben-b{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px 26px 20px;box-shadow:0 44px 80px -44px rgba(0,0,0,.85)}
+.ben-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:radial-gradient(120% 130% at 0% 0%,rgba(255,255,255,.075),rgba(255,255,255,.025) 55%,rgba(255,255,255,.012)),#151312;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05);z-index:0}
+.ben-bg::before{content:"";position:absolute;right:-12%;bottom:-30%;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,26,.42),rgba(255,122,26,.12) 55%,transparent);filter:blur(6px)}
+.ben-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;-webkit-mask:radial-gradient(90% 90% at 100% 100%,#000,transparent 75%);mask:radial-gradient(90% 90% at 100% 100%,#000,transparent 75%)}
+.ben-b .ben-bg::before{right:auto;left:-20%;bottom:auto;top:-40%;width:90%;background:radial-gradient(closest-side,rgba(255,122,26,.26),transparent)}
+.ben-f::after{display:none;content:"";position:absolute;right:18px;bottom:18px;width:22px;height:22px;border-right:2.5px solid rgba(255,163,94,.9);border-bottom:2.5px solid rgba(255,163,94,.9);border-bottom-right-radius:10px;z-index:3;pointer-events:none}
+.ben-t{position:absolute;left:26px;top:24px;z-index:3;max-width:62%;margin:0;font:800 23px/1.08 Manrope,sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.ben-t em{display:block;font:italic 700 24px/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:#FF8A2B}
+.ben-bh{position:relative;z-index:1;margin:0;font:800 19px/1.2 Manrope,sans-serif;letter-spacing:-.02em;color:#fff}
+.ben-p{position:relative;z-index:1;margin:0;font:500 14.5px/1.5 Manrope,sans-serif;color:#D4CFCA}
+.ben-btn{position:absolute;left:22px;bottom:20px;z-index:4;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:168px;padding:13px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(28,25,23,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);color:#F4F0EC;font:600 14px/1 Montserrat,sans-serif;letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:border-color .2s,background .2s,transform .2s cubic-bezier(.22,1,.36,1)}
+.ben-btn:hover{border-color:rgba(255,138,43,.6);background:rgba(40,34,30,.62)}
+.ben-btn:active{transform:scale(.97)}
+.ben-btn:focus-visible{outline:2px solid #FF8A2B;outline-offset:3px}
+.ben-ic{display:inline-grid;place-items:center;color:#FF8A2B}
+.ben-ic svg{width:16px;height:16px}
+.ben-btn.ben-back{position:relative;left:auto;bottom:auto;margin-top:auto;min-width:0;padding:12px 22px 12px 18px}
+.bo{position:absolute;z-index:2;pointer-events:none;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));animation:benBob 6s ease-in-out infinite;--r:0deg;transform:rotate(var(--r))}
+@keyframes benBob{50%{translate:0 -7px}}
+@media (hover:hover){.ben:hover .ben-in{transform:rotateY(-4deg) rotateX(3deg)}.ben.on:hover .ben-in{transform:rotateY(180deg)}}
+@media (prefers-reduced-motion:reduce){.ben-in{transition:none}.bo{animation:none}}
+@media (max-width:1100px){.ben-t{font-size:21px}.ben-t em{font-size:22px}.ben-p{font-size:13.5px}}
+@media (max-width:900px){.bens{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;gap:30px}.ben-t{font-size:25px}.ben-t em{font-size:26px}.ben-p{font-size:15px}}
+@media (max-width:640px){.bens{gap:26px;margin-top:4px}.ben{aspect-ratio:1.48/1}.ben-f,.ben-b,.ben-bg{border-radius:24px}.ben-t{left:20px;top:20px;font-size:23px}.ben-t em{font-size:24px}.ben-btn{left:16px;bottom:16px;min-width:156px;padding:12px 20px;font-size:13.5px}.ben-b{padding:18px 20px 16px;gap:8px}.ben-bh{font-size:18px}.ben-p{font-size:14px;line-height:1.45}.ben-f::after{right:15px;bottom:15px}}
+@media (max-width:360px){.ben-t{font-size:20px}.ben-t em{font-size:21px}.ben-p{font-size:13px}}
+
+.oa{width:20%;right:-3%;top:-7%;--r:10deg;z-index:3;animation-delay:-2s}
+.ob{width:24%;right:23%;top:35%;--r:-6deg;z-index:2}
+.oc{width:19%;right:3%;bottom:7%;--r:8deg;z-index:1;opacity:.9;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4)) blur(1.6px);animation-delay:-4s}
+.b2 .oa{--r:-8deg}.b2 .ob{--r:5deg}.b2 .oc{--r:-10deg}
+.b3 .oa{--r:-10deg}.b3 .ob{--r:0deg}
+</style>
 </head>
 <body>
 <div class="root" data-ref="setRoot">
@@ -754,27 +794,67 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section class="s dark">
+<section class="s dark bens-s">
 <div class="glow-t" aria-hidden="true"></div>
 <div class="wrap">
 <div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Что ты получишь после курса?</h2></div>
-<div class="g3">
-<div class="dcard get">
-<div class="get-v"><div class="halo sm" aria-hidden="true"></div><span class="big">3 дня</span></div>
-<h3 class="h3">Статус мейкера</h3>
-<p class="p">С официальным залогом или без — на выбор. Плюс помощь с регистрацией и верификацией на биржах.</p>
+<div class="bens">
+<article class="ben b1">
+<div class="ben-in">
+<div class="ben-f">
+<div class="ben-bg" aria-hidden="true"></div>
+<img src="img/f-cards.webp" alt="" aria-hidden="true" class="bo oc">
+<img src="img/f-wallet.webp" alt="" aria-hidden="true" class="bo ob">
+<img src="img/f-coins.webp" alt="" aria-hidden="true" class="bo oa">
+<h3 class="ben-t">Дополнительный <em>заработок</em></h3>
+<button type="button" class="ben-btn" aria-label="Дополнительный заработок — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
 </div>
-<div class="dcard get">
-<div class="get-v"><div class="halo sm" aria-hidden="true"></div><span class="big">3–10%</span></div>
-<h3 class="h3">Рабочие связки</h3>
-<p class="p">5 связок по РФ и 3 международные, с картами и без, внутри биржи и между биржами — под любой депозит.</p>
-</div>
-<div class="dcard get">
-<div class="get-v"><div class="halo sm" aria-hidden="true"></div><span class="big">5–10%</span></div>
-<h3 class="h3">Стратегии и клиенты</h3>
-<p class="p">2 эксклюзивные стратегии по российскому стакану и постоянные клиенты с крупными сделками — в тарифе VIP.</p>
+<div class="ben-b">
+<div class="ben-bg" aria-hidden="true"></div>
+<h3 class="ben-bh">Дополнительный заработок</h3>
+<p class="ben-p">Пока все смотрят ютуб&nbsp;— ты зарабатываешь. Совмещаешь с&nbsp;основной работой. Больше заработок&nbsp;— больше достатка для тебя и&nbsp;твоей семьи.</p>
+<button type="button" class="ben-btn ben-back"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><span class="ben-bt">Назад</span></button>
 </div>
 </div>
+</article>
+<article class="ben b2">
+<div class="ben-in">
+<div class="ben-f">
+<div class="ben-bg" aria-hidden="true"></div>
+<img src="img/f-unlock.webp" alt="" aria-hidden="true" class="bo oc">
+<img src="img/f-chat.webp" alt="" aria-hidden="true" class="bo ob">
+<img src="img/f-calendar.webp" alt="" aria-hidden="true" class="bo oa">
+<h3 class="ben-t">Работа на <em>самого себя</em></h3>
+<button type="button" class="ben-btn" aria-label="Работа на самого себя — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
+</div>
+<div class="ben-b">
+<div class="ben-bg" aria-hidden="true"></div>
+<h3 class="ben-bh">Работа на самого себя</h3>
+<p class="ben-p">Нет привязки к&nbsp;рабочему месту и&nbsp;графику. Из&nbsp;дома, в&nbsp;поездке, вечером после работы. Для работы хватит телефона и&nbsp;интернета.</p>
+<button type="button" class="ben-btn ben-back"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><span class="ben-bt">Назад</span></button>
+</div>
+</div>
+</article>
+<article class="ben b3">
+<div class="ben-in">
+<div class="ben-f">
+<div class="ben-bg" aria-hidden="true"></div>
+<img src="img/f-target.webp" alt="" aria-hidden="true" class="bo oc">
+<img src="img/f-chart-up.webp" alt="" aria-hidden="true" class="bo ob">
+<img src="img/f-percent.webp" alt="" aria-hidden="true" class="bo oa">
+<h3 class="ben-t">Заработок <em>без потолка</em></h3>
+<button type="button" class="ben-btn" aria-label="Заработок без потолка — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
+</div>
+<div class="ben-b">
+<div class="ben-bg" aria-hidden="true"></div>
+<h3 class="ben-bh">Заработок без потолка</h3>
+<p class="ben-p">Больше времени и&nbsp;сил&nbsp;— больше заработка. Твой заработок растёт вместе с&nbsp;опытом. Потолка нет&nbsp;— всё зависит только от&nbsp;тебя.</p>
+<button type="button" class="ben-btn ben-back"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><span class="ben-bt">Назад</span></button>
+</div>
+</div>
+</article>
+</div>
+<div class="ctarow"><a href="#tarify" class="cta"><span>Хочу обучиться</span><span class="cta-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8 9.6 18 19.5 6.5"></path></svg></span></a></div>
 </div>
 </section>
 
