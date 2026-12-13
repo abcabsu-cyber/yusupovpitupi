@@ -820,6 +820,27 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 @media (max-width:640px){.s2 .st-b{right:auto;left:-4%;top:-7%;--r:-9deg}.st-o{width:90%;padding:9px 10px;border-radius:13px;font-size:10.5px}.st-o.o2{display:none}.st-o.o1{left:-4%;top:22%}.st-o.o3{left:2%;top:52%}.st-mer{left:auto;right:2%;top:auto;bottom:5%}.st-o i{display:none}}
 @media (max-width:370px){.st-t .p{font-size:13px}}
 </style>
+<style id="prog-css">
+#programma .track{align-items:flex-start;padding-top:30px}
+#programma .mod{gap:16px;padding:26px 24px 26px;border:0;border-radius:28px;background:none;box-shadow:0 44px 80px -44px rgba(0,0,0,.85)}
+.mod-bg{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;background:radial-gradient(120% 130% at 0% 0%,rgba(255,255,255,.075),rgba(255,255,255,.025) 55%,rgba(255,255,255,.012)),#151312;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.06)}
+.mod-bg::before{content:"";position:absolute;right:-30%;top:-22%;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,26,.28),rgba(255,122,26,.08) 55%,transparent)}
+.mod-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;-webkit-mask:radial-gradient(80% 60% at 100% 0%,#000,transparent 75%);mask:radial-gradient(80% 60% at 100% 0%,#000,transparent 75%)}
+#programma .mod>*:not(.mod-bg):not(.mod-ic){position:relative;z-index:1}
+#programma .mod>div:nth-child(3){justify-content:flex-start!important;gap:12px!important;padding-right:64px}
+.mod-ic{width:78px;right:-8px;top:-26px;z-index:3;--r:8deg}
+.mod:nth-child(even) .mod-ic{--r:-8deg;animation-delay:-3s}
+#programma .h3{font-size:22px;letter-spacing:-.025em;color:#fff}
+#programma .dots-l{color:#A9A29B;gap:9px}
+#programma .mnum{position:relative;width:56px;height:56px;padding:9px 0 0 9px;border-radius:0;background:none;color:#fff;font:800 17px/1 Manrope,sans-serif;letter-spacing:-.02em;flex:none}
+#programma .mnum::before{content:"";position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFD2A8 0 6%,#FFA35E 26%,#FF7A1A 58%,#B84A05 100%);box-shadow:0 0 22px -4px rgba(255,122,26,.65)}
+#programma .mnum::after{content:"";position:absolute;left:9px;top:9px;right:0;bottom:0;border-radius:14px;background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12)),rgba(38,32,29,.62);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.18)}
+#programma .mnum{display:grid;place-items:center;isolation:isolate}
+#programma .mnum::before,#programma .mnum::after{z-index:-1}
+#programma .mnum::before{z-index:-2}
+@media (min-width:1025px){#programma .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;overflow:visible;scroll-snap-type:none;margin:0;padding:30px 0 8px}.mob-only{display:none}}
+@media (max-width:640px){#programma .mod{padding:22px 18px 22px!important;border-radius:24px}#programma .h3{font-size:20px}.mod-ic{width:66px;top:-22px;right:-4px}}
+</style>
 </head>
 <body>
 <div class="root" data-ref="setRoot">
@@ -1127,45 +1148,41 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <section id="programma" class="s dark">
 <div class="glow-t" aria-hidden="true"></div>
 <div class="wrap">
-<div class="sh" style="align-items: center; text-align: center"><h2 class="h2">30 уроков в 9 модулях — от первой сделки до своей команды</h2><p class="lead">Метка показывает, с какого тарифа модуль доступен. Листай вправо, чтобы увидеть всю программу.</p></div>
-<div style="display: flex; justify-content: flex-end; gap: 10px; margin: 8px 0 20px">
-<button type="button" class="arr-d" aria-label="Назад по программе" data-act="progPrev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-<button type="button" class="arr-d" aria-label="Вперёд по программе" data-act="progNext"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-</div>
+<div class="sh" style="align-items: center; text-align: center"><h2 class="h2">30 уроков в 9 модулях — от первой сделки до своей команды</h2><p class="lead">Метка показывает, с какого тарифа модуль доступен. <span class="mob-only">Листай вправо, чтобы увидеть всю программу.</span></p></div>
 <div class="track" data-ref="setProg">
-<div class="dcard mod">
+<div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="300" height="303" src="img/f-bank.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">01</span><span class="tag dk">Стандарт</span></div>
 <h3 class="h3">Биржи</h3>
 <ul class="dots-l"><li>Подбор бирж под вас, помощь с регистрацией и верификацией</li><li>Статистика для статуса мейкера: первые сделки с картами и без</li><li>Статус мейкера: с официальным залогом или без залога — за 3 дня</li><li>Раздел P2P: как пользоваться и ориентироваться в нём</li><li>Переводы криптовалюты: выбор сети, экономия на комиссиях, проверка USDT и транзакций</li></ul>
-</div><div class="dcard mod">
+</div><div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="303" height="301" src="img/f-folder.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">02</span><span class="tag dk">Стандарт</span></div>
 <h3 class="h3">База P2P</h3>
 <ul class="dots-l"><li>На чём мы зарабатываем, куда приходит прибыль и как её выводить</li><li>Полная механика P2P от А до Я — самостоятельные решения в любой ситуации</li><li>Первое объявление: лимиты, цена, суммы сделок, описание, фильтры контрагентов</li><li>Конкуренция, постановка в стакан и ценообразование</li></ul>
-</div><div class="dcard mod">
+</div><div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="291" height="266" src="img/f-cards.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">03</span><span class="tag dk">Стандарт</span></div>
 <h3 class="h3">Классический P2P</h3>
 <ul class="dots-l"><li>Базовые принципы работы с картами</li><li>Блокировки в банках: почему возникают и как работать без них</li><li>Метод «ферм» на своих картах — работают от полугода до года</li><li>Календарь нагрузки: приёмы и переводы, чтобы карты жили долго</li><li>Проверка денег и контрагентов — безопасность и прозрачность</li></ul>
-</div><div class="dcard mod">
+</div><div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="303" height="302" src="img/f-percent.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">04</span><span class="tag dk">Стандарт</span></div>
 <h3 class="h3">Связки без карт</h3>
 <ul class="dots-l"><li>Механика и принципы связок без карт</li><li>5 новых и обновлённых связок, доходность 3–7%: внутри биржи и между биржами, с мейкером и без, под любой депозит</li><li>Безопасность по каждой связке: как не попасться на мошенников и как выигрывать споры и апелляции</li><li>Система защиты от мошенников от нашей команды: инструменты и алгоритм</li><li>Оптимизация и рост прибыли с опытом</li></ul>
-</div><div class="dcard mod">
+</div><div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="302" height="296" src="img/f-wallet.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">05</span><span class="tag or">Премиум</span></div>
 <h3 class="h3">Международные связки</h3>
 <ul class="dots-l"><li>Механика международных связок</li><li>3 новые связки без карт, доходность 3–10%</li><li>Карты и электронные кошельки других стран: оформляются из дома по паспорту РФ, обороты 3–10 млн</li><li>Банковские системы стран: где нет СБП и как не ошибиться</li><li>Безопасность и рост прибыли по каждой связке</li></ul>
-</div><div class="dcard mod">
+</div><div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="286" height="289" src="img/f-target.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">06</span><span class="tag vip">VIP</span></div>
 <h3 class="h3">Уникальные стратегии</h3>
 <ul class="dots-l"><li>2 эксклюзивные стратегии нашей команды по российскому стакану</li><li>Спред 5–10%, ликвидность — не более 5 минут</li><li>99,9% сделок с первыми лицами</li><li>Только официальные биржи и раздел P2P — без серых схем</li><li>Защита от мошенников встроена в стратегию</li></ul>
-</div><div class="dcard mod">
+</div><div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="302" height="315" src="img/f-receipt.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">07</span><span class="tag vip">VIP</span></div>
 <h3 class="h3">ИП</h3>
 <ul class="dots-l"><li>Работа в белую по своей карте: законно, с уплатой налогов, без блокировок</li><li>Оформление документов и бухгалтерский учёт — с сопровождением</li><li>Инструменты учёта сделок и расчёта налогов</li><li>Что нужно оформить и какие аккаунты понадобятся</li><li>Личные рекомендации нашей команды</li></ul>
-</div><div class="dcard mod">
+</div><div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="309" height="310" src="img/f-chart-up.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">08</span><span class="tag vip">VIP</span></div>
 <h3 class="h3">Масштабирование</h3>
 <ul class="dots-l"><li>Что делать, когда упёрлись в потолок по времени и рукам</li><li>Как собрать команду и делегировать процессы</li><li>Выход на большие объёмы после курса</li><li>Инструменты, принципы и методы масштабирования</li></ul>
-</div><div class="dcard mod">
+</div><div class="dcard mod"><div class="mod-bg" aria-hidden="true"></div><img width="301" height="282" src="img/f-chat.webp" alt="" aria-hidden="true" class="bo mod-ic" loading="lazy" decoding="async">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span class="mnum">09</span><span class="tag vip">VIP · НОВЫЙ БЛОК</span></div>
 <h3 class="h3">Постоянные клиенты</h3>
 <ul class="dots-l"><li>Работа в формате сервиса — без ожидания ликвидности и выгодного курса</li><li>Сделки по предварительной договорённости: сумма, время и условия согласуются с клиентом заранее, сама сделка проходит на бирже</li><li>Скрипты, механика и алгоритмы поиска постоянных клиентов</li><li>Как выстроить доверие клиента и перейти к долгосрочному сотрудничеству</li><li>Крупные заявки: бизнес, импорт товаров из Китая, автомобили, недвижимость</li><li>Доходность — 5–10% со сделки</li></ul>
@@ -1179,14 +1196,14 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 110px; left: -36px; top: 220px; --r: 18deg">
 <img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 80px; right: -20px; top: 60%; --r: -16deg; filter: blur(1.5px); opacity: 0.7">
 <div class="wrap">
-<div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Выбери свой формат</h2><p class="lead">Цены по предзаписи действуют до [25 декабря]. После окончания предзаписи стоимость всех тарифов вырастет на 25%.</p></div>
+<div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Выбери свой формат</h2><p class="lead">Цены по предзаписи действуют до 25 декабря. После окончания предзаписи стоимость всех тарифов вырастет на 25%.</p></div>
 <div class="tscroll"><div class="tgrid">
 <div class="tcard ">
 <div class="tvis"><div style="position: absolute; inset: 0; background: radial-gradient(closest-side at 50% 65%, #3A3A40, #16161A)"></div><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin" style="width: 44%; left: 28%; top: 14%; --r: -10deg"><span class="tag dk" style="position: absolute; left: 18px; top: 18px">Старт в P2P</span></div>
 <div class="tbody">
 <div><h3 class="tname">Тариф — Стандарт</h3><p class="p tdesc">Всё, чтобы с нуля разобраться в P2P, выйти на биржи и начать зарабатывать — с картами и без них.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>01 Биржи: подбор, регистрация, верификация</li><li>02 База P2P: механика от А до Я</li><li>03 Классический P2P: карты без блокировок</li><li>04 Связки без карт: 5 связок 3–7%</li><li>Бонус: приватный канал сразу после оплаты</li></ul></div>
-<p class="tdep">Минимальный депозит: <span>[СУММА]</span></p>
+<p class="tdep">Минимальный депозит: <span>СУММА</span></p>
 <div><p class="tq no">Что не входит?</p><ul class="tx"><li>05 Международные связки</li><li>06 Уникальные стратегии</li><li>07 ИП и работа в белую</li><li>08 Масштабирование</li><li>09 Постоянные клиенты</li><li>Чат участников и созвоны с кураторами</li></ul></div>
 <div class="tres"><p>Ожидаемый результат</p><b>Связки с доходностью 3–7% с картами и без</b></div>
 </div>
@@ -1200,7 +1217,7 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <div class="tbody">
 <div><h3 class="tname">Тариф — Премиум</h3><p class="p tdesc">Полная база, международные связки и практика с кураторами в общем премиум-чате.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>01–04 Вся база тарифа Стандарт</li><li>05 Международные связки: 3 связки 3–10%</li><li>Общий премиум-чат с участниками и командой</li><li>3 созвона с кураторами в прямом эфире</li><li>Бонус: приватный канал сразу после оплаты</li></ul></div>
-<p class="tdep">Минимальный депозит: <span>[СУММА]</span></p>
+<p class="tdep">Минимальный депозит: <span>СУММА</span></p>
 <div><p class="tq no">Что не входит?</p><ul class="tx"><li>06 Уникальные стратегии</li><li>07 ИП и работа в белую</li><li>08 Масштабирование</li><li>09 Постоянные клиенты</li><li>Разбор стратегии и отдельные кураторы</li></ul></div>
 <div class="tres"><p>Ожидаемый результат</p><b>Связки по РФ и международные с доходностью 3–10%</b></div>
 </div>
@@ -1214,7 +1231,7 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <div class="tbody">
 <div><h3 class="tname">Тариф — VIP</h3><p class="p tdesc">Вся программа целиком, постоянные клиенты, личное сопровождение кураторов и разбор твоей стратегии.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>01–05 Вся программа тарифа Премиум</li><li>06 Уникальные стратегии: спред 5–10%</li><li>07 ИП: работа в белую с сопровождением</li><li>08 Масштабирование: команда и объёмы</li><li>09 Постоянные клиенты: сделки 5–10%</li><li>Закрытый VIP-чат и 5 VIP-созвонов</li><li>Разбор стратегии ×2: до старта и через месяц</li><li>Отдельные кураторы на всём пути</li><li>Бонус: приватный канал сразу после оплаты</li></ul></div>
-<p class="tdep">Минимальный депозит: <span>[СУММА]</span></p>
+<p class="tdep">Минимальный депозит: <span>СУММА</span></p>
 
 <div class="tres"><p>Ожидаемый результат</p><b>Стратегии со спредом 5–10% и крупные сделки с постоянными клиентами</b></div>
 </div>
@@ -1288,13 +1305,13 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <section id="faq" class="s dark">
 <div class="wrap" style="max-width: 860px">
 <div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Частые вопросы</h2></div>
-<div class="faq"><details><summary>Я никогда не работал с криптой. Справлюсь?<span class="pm" aria-hidden="true"></span></summary><p>Да. Программа начинается с выбора биржи, регистрации и первых сделок, а кураторы помогают на каждом шаге.</p></details><details><summary>Чем отличаются тарифы?<span class="pm" aria-hidden="true"></span></summary><p>Стандарт — 4 модуля для старта, Премиум добавляет международные связки, чат и 3 созвона, VIP — всю программу, личных кураторов и разбор стратегии.</p></details><details><summary>Это безопасно и законно?<span class="pm" aria-hidden="true"></span></summary><p>Работаем только на официальных биржах в разделе P2P, без серых схем. В VIP разбираем работу через ИП с уплатой налогов.</p></details><details><summary>Какой нужен депозит для старта?<span class="pm" aria-hidden="true"></span></summary><p>[ОТВЕТ]</p></details><details><summary>Заблокируют ли мои карты?<span class="pm" aria-hidden="true"></span></summary><p>В модуле «Классический P2P» разбираем, почему возникают блокировки и как работать без них. Есть и связки вовсе без карт.</p></details><details><summary>Сколько времени нужно уделять?<span class="pm" aria-hidden="true"></span></summary><p>[ОТВЕТ]</p></details><details><summary>Когда я получу доступ?<span class="pm" aria-hidden="true"></span></summary><p>Приватный канал открывается сразу после оплаты. [Дата старта потока.]</p></details><details><summary>Можно перейти на тариф выше?<span class="pm" aria-hidden="true"></span></summary><p>[ОТВЕТ]</p></details></div>
+<div class="faq"><details><summary>Я никогда не работал с криптой. Справлюсь?<span class="pm" aria-hidden="true"></span></summary><p>Да. Программа начинается с выбора биржи, регистрации и первых сделок, а кураторы помогают на каждом шаге.</p></details><details><summary>Чем отличаются тарифы?<span class="pm" aria-hidden="true"></span></summary><p>Стандарт — 4 модуля для старта, Премиум добавляет международные связки, чат и 3 созвона, VIP — всю программу, личных кураторов и разбор стратегии.</p></details><details><summary>Это безопасно и законно?<span class="pm" aria-hidden="true"></span></summary><p>Работаем только на официальных биржах в разделе P2P, без серых схем. В VIP разбираем работу через ИП с уплатой налогов.</p></details><details><summary>Какой нужен депозит для старта?<span class="pm" aria-hidden="true"></span></summary><p>ОТВЕТ</p></details><details><summary>Заблокируют ли мои карты?<span class="pm" aria-hidden="true"></span></summary><p>В модуле «Классический P2P» разбираем, почему возникают блокировки и как работать без них. Есть и связки вовсе без карт.</p></details><details><summary>Сколько времени нужно уделять?<span class="pm" aria-hidden="true"></span></summary><p>ОТВЕТ</p></details><details><summary>Когда я получу доступ?<span class="pm" aria-hidden="true"></span></summary><p>Приватный канал открывается сразу после оплаты. Дата старта потока.</p></details><details><summary>Можно перейти на тариф выше?<span class="pm" aria-hidden="true"></span></summary><p>ОТВЕТ</p></details></div>
 </div>
 </section>
 
 <footer class="ftr">
 <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px">
-<div>Ибрахим Юсупов · Программа обучения P2P<br>[Реквизиты ИП: ФИО, ИНН, ОГРНИП]<br>Работа с криптовалютой связана с рисками. Доходность в программе — примеры, а не гарантия результата.</div>
+<div>Ибрахим Юсупов · Программа обучения P2P<br>Реквизиты ИП: ФИО, ИНН, ОГРНИП<br>Работа с криптовалютой связана с рисками. Доходность в программе — примеры, а не гарантия результата.</div>
 <div style="display: flex; gap: 24px; flex-wrap: wrap"><a href="#top">Оферта</a><a href="#top">Политика конфиденциальности</a></div>
 </div>
 </footer>
