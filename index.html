@@ -676,6 +676,17 @@ html{scroll-behavior:smooth}
 @media (min-width:1025px){.track.cases{flex-wrap:wrap;justify-content:center;overflow:visible;scroll-snap-type:none;gap:24px}.track.cases>*{flex:0 0 calc((100% - 48px)/3)}}
 .nw{white-space:nowrap}
 </style>
+<style id="sk-css">
+:where(img[width][height]){height:auto}
+@keyframes skx{from{background-position:130% 0}to{background-position:-30% 0}}
+img.sk{color:transparent;font-size:0;border-radius:12px;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%) 0 0/250% 100%,rgba(150,145,140,.24);animation:skx 1.4s linear infinite}
+img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:none;background:radial-gradient(closest-side,rgba(150,145,140,.34),rgba(150,145,140,.12) 70%,transparent);border-radius:50%}
+.bo.sk{animation:benBob 6s ease-in-out infinite}.who-c.sk{animation:drift 7s ease-in-out infinite}
+.vplayer{background:linear-gradient(100deg,#141218 35%,#26222c 50%,#141218 65%) 0 0/250% 100%,#141218;animation:skx 1.6s linear infinite}
+.vplayer.ld{animation:none;background:#0E0E10}
+.case-shot img.sk{width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){img.sk,.vplayer{animation:none}}
+</style>
 <style id="ben-css">
 .bens-s{overflow:hidden}
 .bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:12px 0 8px}
@@ -742,7 +753,7 @@ html{scroll-behavior:smooth}
 <header class="hdr">
 <div class="wrap" style="display: flex; align-items: center; min-height: 72px">
 <nav aria-label="Разделы" class="nav"><a href="#dlya">Для кого курс</a><a href="#kak">Как всё проходит</a><a href="#programma">Программа</a><a href="#tarify">Тарифы</a></nav>
-<a href="#top" class="mlogo mob"><img src="img/ava.webp" alt="" aria-hidden="true">Ибрахим Юсупов</a>
+<a href="#top" class="mlogo mob"><img width="256" height="256" src="img/ava.webp" alt="" aria-hidden="true">Ибрахим Юсупов</a>
 <button type="button" class="burger mob" aria-label="Меню" aria-expanded="false" data-act="toggleMenu"><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
 </div>
 </header>
@@ -795,35 +806,35 @@ html{scroll-behavior:smooth}
 <div class="wrap h2grid">
 <div class="hcard">
 <p class="hc-pre">Авторский курс Ибрахима Юсупова</p>
-<h1 class="ttl"><span class="ttl-a">Абсолютно новый</span> <span class="ttl-r"><span class="ttl-b">курс по P2P</span><img src="img/coin.webp" alt="" aria-hidden="true"></span></h1>
+<h1 class="ttl"><span class="ttl-a">Абсолютно новый</span> <span class="ttl-r"><span class="ttl-b">курс по P2P</span><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true"></span></h1>
 <p class="hc-text">С полного нуля <mark>за 2 недели</mark> начни зарабатывать дополнительно <b>от&nbsp;5 до&nbsp;30&nbsp;тысяч в&nbsp;день</b> за&nbsp;8&nbsp;часов работы</p>
 <ul class="hc-facts"><li>30 уроков</li><li>9 модулей</li><li>кураторы</li></ul>
 <a href="#programma" class="hc-cta"><span>Хочу обучиться</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 <div class="hphoto">
 <div class="hp-glow" aria-hidden="true"></div>
-<img src="img/person.webp" alt="Ибрахим Юсупов" class="hp-img">
+<img width="829" height="1500" src="img/person.webp" alt="Ибрахим Юсупов" class="hp-img">
 <ul class="hp-cloud" aria-label="Что внутри курса"><li class="hx l1"><i aria-hidden="true"></i>Подбор бирж и верификация</li><li class="hx r1"><i aria-hidden="true"></i>Мейкер за 3 дня</li><li class="hx l2"><i aria-hidden="true"></i>Связки без карт 3–7%</li><li class="hx r2"><i aria-hidden="true"></i>Международные связки 3–10%</li><li class="hx l3"><i aria-hidden="true"></i>Защита от мошенников</li><li class="hx r3"><i aria-hidden="true"></i>Работа в белую через ИП</li></ul>
-<a href="https://instagram.com/ibnyusupov" class="hp-ig" aria-label="Instagram Ибрахима Юсупова, ibnyusupov"><span class="ig-ava"><img src="img/ava.webp" alt="" aria-hidden="true"></span><span class="ig-txt"><b>ibnyusupov</b><small>107 тыс. подписчиков в Instagram</small></span></a>
+<a href="https://instagram.com/ibnyusupov" class="hp-ig" aria-label="Instagram Ибрахима Юсупова, ibnyusupov"><span class="ig-ava"><img width="256" height="256" src="img/ava.webp" alt="" aria-hidden="true"></span><span class="ig-txt"><b>ibnyusupov</b><small>107 тыс. подписчиков в Instagram</small></span></a>
 </div>
 </div>
 </section>
 
 <section id="dlya" class="s light">
-<img src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 120px; left: -40px; top: 120px; --r: 20deg; opacity: 0.9">
-<img src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 70px; right: 6%; bottom: 80px; --r: -18deg; filter: blur(2px); opacity: 0.6">
+<img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 120px; left: -40px; top: 120px; --r: 20deg; opacity: 0.9">
+<img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 70px; right: 6%; bottom: 80px; --r: -18deg; filter: blur(2px); opacity: 0.6">
 <div class="wrap">
 <div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Тебе подойдёт этот курс, <span class="h2-l">если ты:</span></h2></div>
 <div class="whos">
 <article class="who w1">
-<div class="who-p" aria-hidden="true"><svg class="who-m" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="13" d="M52 14c-20-2-30 20-28 40s14 34 28 32 26-18 25-38-9-32-25-34z"></path><path stroke-width="8" d="M18 88 84 12"></path></svg><img src="img/g1.webp" alt=""></div>
+<div class="who-p" aria-hidden="true"><svg class="who-m" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="13" d="M52 14c-20-2-30 20-28 40s14 34 28 32 26-18 25-38-9-32-25-34z"></path><path stroke-width="8" d="M18 88 84 12"></path></svg><img width="829" height="1500" src="img/g1.webp" alt=""></div>
 <div class="who-t"><h3 class="h3">Полный ноль</h3><p class="who-d">Я выделил тебе отдельную команду для старта с нуля.</p><p class="who-d">Спрашивай что угодно, даже если вопрос кажется тебе «глупым».</p><p class="who-r">Их задача — научить тебя зарабатывать <span style="white-space: nowrap">5–15 тысяч ₽</span> в день.</p></div>
-<img src="img/coin.webp" alt="" aria-hidden="true" class="who-c">
+<img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="who-c">
 </article>
 <article class="who w3">
-<div class="who-p" aria-hidden="true"><svg class="who-m" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="12" d="M14 84 40 52l18 16 30-46"></path><path stroke-width="12" d="M62 20l27 0 1 28"></path></svg><img src="img/g4.webp" alt=""></div>
+<div class="who-p" aria-hidden="true"><svg class="who-m" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="12" d="M14 84 40 52l18 16 30-46"></path><path stroke-width="12" d="M62 20l27 0 1 28"></path></svg><img width="832" height="1549" src="img/g4.webp" alt=""></div>
 <div class="who-t"><h3 class="h3">Опытный</h3><p class="who-d">Ещё недавно арбитраж кормил тебя.</p><p class="who-d">Сейчас — делаешь то же самое, а результата нет.</p><p class="who-d">Рынок уже поменялся. Пора менять подход.</p><p class="who-r">Я научу снова выходить на <span style="white-space: nowrap">10–30 тысяч ₽</span> в день.</p></div>
-<img src="img/coin.webp" alt="" aria-hidden="true" class="who-c">
+<img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="who-c">
 </article>
 </div>
 <div class="ctarow"><a href="#tarify" class="cta"><span>Хочу обучиться</span><span class="cta-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8 9.6 18 19.5 6.5"></path></svg></span></a></div>
@@ -839,16 +850,16 @@ html{scroll-behavior:smooth}
 <div class="ben-in">
 <div class="ben-f">
 <div class="ben-bg" aria-hidden="true"></div>
-<img src="img/f-cards.webp" alt="" aria-hidden="true" class="bo oc">
-<img src="img/f-wallet.webp" alt="" aria-hidden="true" class="bo ob">
-<img src="img/f-coins.webp" alt="" aria-hidden="true" class="bo oa">
+<img width="291" height="266" src="img/f-cards.webp" alt="" aria-hidden="true" class="bo oc">
+<img width="302" height="296" src="img/f-wallet.webp" alt="" aria-hidden="true" class="bo ob">
+<img width="300" height="301" src="img/f-coins.webp" alt="" aria-hidden="true" class="bo oa">
 <h3 class="ben-t">Дополнительный <em>заработок</em></h3>
 <button type="button" class="ben-btn" aria-label="Дополнительный заработок — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
 </div>
 <div class="ben-b" role="button" tabindex="0" aria-label="Свернуть карточку">
 <div class="ben-bg" aria-hidden="true"><span class="ben-num">1</span></div>
-<img src="img/f-card-coin.webp" alt="" aria-hidden="true" class="bo bk bk1">
-<img src="img/f-receipt.webp" alt="" aria-hidden="true" class="bo bk bk2">
+<img width="320" height="278" src="img/f-card-coin.webp" alt="" aria-hidden="true" class="bo bk bk1">
+<img width="302" height="315" src="img/f-receipt.webp" alt="" aria-hidden="true" class="bo bk bk2">
 <h3 class="ben-bh">Дополнительный<br>заработок</h3>
 <p class="ben-p">Пока все смотрят ютуб&nbsp;— <b>ты зарабатываешь</b>. <b>Совмещаешь с&nbsp;основной работой</b>. Больше заработок&nbsp;— <b>больше достатка для тебя и&nbsp;твоей семьи</b>.</p>
 </div>
@@ -858,16 +869,16 @@ html{scroll-behavior:smooth}
 <div class="ben-in">
 <div class="ben-f">
 <div class="ben-bg" aria-hidden="true"></div>
-<img src="img/f-unlock.webp" alt="" aria-hidden="true" class="bo oc">
-<img src="img/f-chat.webp" alt="" aria-hidden="true" class="bo ob">
-<img src="img/f-calendar.webp" alt="" aria-hidden="true" class="bo oa">
+<img width="301" height="337" src="img/f-unlock.webp" alt="" aria-hidden="true" class="bo oc">
+<img width="301" height="282" src="img/f-chat.webp" alt="" aria-hidden="true" class="bo ob">
+<img width="300" height="269" src="img/f-calendar.webp" alt="" aria-hidden="true" class="bo oa">
 <h3 class="ben-t">Работа на <em>самого себя</em></h3>
 <button type="button" class="ben-btn" aria-label="Работа на самого себя — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
 </div>
 <div class="ben-b" role="button" tabindex="0" aria-label="Свернуть карточку">
 <div class="ben-bg" aria-hidden="true"><span class="ben-num">2</span></div>
-<img src="img/f-folder.webp" alt="" aria-hidden="true" class="bo bk bk1">
-<img src="img/f-shield.webp" alt="" aria-hidden="true" class="bo bk bk2">
+<img width="303" height="301" src="img/f-folder.webp" alt="" aria-hidden="true" class="bo bk bk1">
+<img width="307" height="322" src="img/f-shield.webp" alt="" aria-hidden="true" class="bo bk bk2">
 <h3 class="ben-bh">Работа на<br>самого себя</h3>
 <p class="ben-p"><b>Нет привязки</b> к&nbsp;рабочему месту и&nbsp;графику. <b>Из&nbsp;дома, в&nbsp;поездке, вечером</b> после работы. Для работы хватит <b>телефона и&nbsp;интернета</b>.</p>
 </div>
@@ -877,16 +888,16 @@ html{scroll-behavior:smooth}
 <div class="ben-in">
 <div class="ben-f">
 <div class="ben-bg" aria-hidden="true"></div>
-<img src="img/f-target.webp" alt="" aria-hidden="true" class="bo oc">
-<img src="img/f-chart-up.webp" alt="" aria-hidden="true" class="bo ob">
-<img src="img/f-percent.webp" alt="" aria-hidden="true" class="bo oa">
+<img width="286" height="289" src="img/f-target.webp" alt="" aria-hidden="true" class="bo oc">
+<img width="309" height="310" src="img/f-chart-up.webp" alt="" aria-hidden="true" class="bo ob">
+<img width="303" height="302" src="img/f-percent.webp" alt="" aria-hidden="true" class="bo oa">
 <h3 class="ben-t">Заработок <em>без потолка</em></h3>
 <button type="button" class="ben-btn" aria-label="Заработок без потолка — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
 </div>
 <div class="ben-b" role="button" tabindex="0" aria-label="Свернуть карточку">
 <div class="ben-bg" aria-hidden="true"><span class="ben-num">3</span></div>
-<img src="img/f-bank.webp" alt="" aria-hidden="true" class="bo bk bk1">
-<img src="img/f-calc.webp" alt="" aria-hidden="true" class="bo bk bk2">
+<img width="300" height="303" src="img/f-bank.webp" alt="" aria-hidden="true" class="bo bk bk1">
+<img width="302" height="266" src="img/f-calc.webp" alt="" aria-hidden="true" class="bo bk bk2">
 <h3 class="ben-bh">Заработок<br>без потолка</h3>
 <p class="ben-p">Больше времени и&nbsp;сил&nbsp;— <b>больше заработка</b>. Твой заработок <b>растёт вместе с&nbsp;опытом</b>. <b>Потолка нет</b>&nbsp;— всё зависит только от&nbsp;тебя.</p>
 </div>
@@ -898,7 +909,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section id="otzyvy" class="s light">
-<img src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 90px; right: -20px; top: 160px; --r: -20deg">
+<img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 90px; right: -20px; top: 160px; --r: -20deg">
 <div class="wrap">
 <div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Говорить умеют все. А показать делом?</h2><p class="lead">Публично показал, как сделал больше 50&nbsp;000&nbsp;₽ за&nbsp;5&nbsp;дней&nbsp;— с&nbsp;доказательствами. Смотри ролик.</p></div>
 <div class="video">
@@ -913,32 +924,32 @@ html{scroll-behavior:smooth}
 <article class="lcard case">
 <div class="case-h"><span class="case-ava" aria-hidden="true">Б</span><div><b class="case-n">Бейбулат</b><span class="case-c">Тверь, 24 года</span></div></div>
 <div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Основная работа, а&nbsp;свободное время уходило впустую и&nbsp;не&nbsp;приносило ни&nbsp;рубля.</p><p class="case-now"><span class="case-lb">Стало</span>Освоил P2P с&nbsp;нуля и&nbsp;вышел на&nbsp;<b><span class="nw">3–10</span>&nbsp;тыс.&nbsp;₽ чистыми в&nbsp;день</b>&nbsp;— без использования карт.</p></div>
-<figure class="case-shot"><img src="img/case-beybulat.webp" alt="Сообщение от Бейбулата в Telegram" loading="lazy" decoding="async"></figure>
+<figure class="case-shot"><img width="800" height="440" src="img/case-beybulat.webp" alt="Сообщение от Бейбулата в Telegram" loading="lazy" decoding="async"></figure>
 </article>
 <article class="lcard case">
 <div class="case-h"><span class="case-ava" aria-hidden="true">А</span><div><b class="case-n">Асхаб</b><span class="case-c">Назрань, 20 лет</span></div></div>
 <div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Учёба, а&nbsp;между занятиями&nbsp;— часы, которые съедали рилсы и&nbsp;YouTube.</p><p class="case-now"><span class="case-lb">Стало</span>Всего за&nbsp;2&nbsp;недели теории, ещё до&nbsp;практики, заработал <b>20&nbsp;тыс.&nbsp;₽ чистыми</b>.</p></div>
-<figure class="case-shot"><img src="img/case-askhab.webp" alt="Сообщение от Асхаба в Telegram" loading="lazy" decoding="async"></figure>
+<figure class="case-shot"><img width="800" height="479" src="img/case-askhab.webp" alt="Сообщение от Асхаба в Telegram" loading="lazy" decoding="async"></figure>
 </article>
 <article class="lcard case">
 <div class="case-h"><span class="case-ava" aria-hidden="true">С</span><div><b class="case-n">Саид</b><span class="case-c">Казань, 28 лет</span></div></div>
 <div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Прошёл 3&nbsp;обучения по&nbsp;арбитражу у&nbsp;«недоколлег»&nbsp;— и&nbsp;не&nbsp;получил никакого результата.</p><p class="case-now"><span class="case-lb">Стало</span>На&nbsp;<b>3-й день курса получил мейкера без залога</b>. Понял, что здесь информации в&nbsp;десятки раз больше, чем во&nbsp;всех прошлых обучениях.</p></div>
-<figure class="case-shot"><img src="img/case-said.webp" alt="Сообщение от Саида в Telegram" loading="lazy" decoding="async"></figure>
+<figure class="case-shot"><img width="800" height="472" src="img/case-said.webp" alt="Сообщение от Саида в Telegram" loading="lazy" decoding="async"></figure>
 </article>
 <article class="lcard case">
 <div class="case-h"><span class="case-ava" aria-hidden="true">М</span><div><b class="case-n">Майбек</b><span class="case-c">Москва, 18 лет</span></div></div>
 <div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Студент: свободное время есть, но&nbsp;из-за учёбы на&nbsp;работу не&nbsp;устроишься.</p><p class="case-now"><span class="case-lb">Стало</span>Учится и&nbsp;делает <b>2&nbsp;тыс.&nbsp;₽ в&nbsp;день за&nbsp;<span class="nw">2–3</span>&nbsp;часа</b>&nbsp;— с&nbsp;минимальным депозитом.</p></div>
-<figure class="case-shot"><img src="img/case-maybek.webp" alt="Сообщение от Майбека в Telegram" loading="lazy" decoding="async"></figure>
+<figure class="case-shot"><img width="800" height="556" src="img/case-maybek.webp" alt="Сообщение от Майбека в Telegram" loading="lazy" decoding="async"></figure>
 </article>
 <article class="lcard case">
 <div class="case-h"><span class="case-ava" aria-hidden="true">М</span><div><b class="case-n">Мирзо</b><span class="case-c">Душанбе, 23 года</span></div></div>
 <div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Менеджер в&nbsp;магазине техники с&nbsp;8&nbsp;до&nbsp;18. Свободного времени много, но&nbsp;оно никак не&nbsp;работало на&nbsp;него.</p><p class="case-now"><span class="case-lb">Стало</span>Работает в&nbsp;обед, по&nbsp;пути на&nbsp;работу и&nbsp;вечером. За&nbsp;4&nbsp;недели вышел на&nbsp;<b><span class="nw">6–7%</span> от&nbsp;депозита в&nbsp;день</b>.</p></div>
-<figure class="case-shot"><img src="img/case-mirzo.webp" alt="Сообщение от Мирзо в Telegram" loading="lazy" decoding="async"></figure>
+<figure class="case-shot"><img width="800" height="459" src="img/case-mirzo.webp" alt="Сообщение от Мирзо в Telegram" loading="lazy" decoding="async"></figure>
 </article>
 <article class="lcard case">
 <div class="case-h"><span class="case-ava" aria-hidden="true">М</span><div><b class="case-n">Мовсар</b><span class="case-c">Грозный, 25 лет</span></div></div>
 <div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Разнорабочий в&nbsp;родном городе: тяжёлый труд и&nbsp;нестабильный заработок.</p><p class="case-now"><span class="case-lb">Стало</span><b>Почти 100&nbsp;тыс.&nbsp;₽ чистыми за&nbsp;4&nbsp;недели</b>&nbsp;— без карт.</p></div>
-<figure class="case-shot"><img src="img/case-movsar.webp" alt="Сообщение от Мовсара в Telegram" loading="lazy" decoding="async"></figure>
+<figure class="case-shot"><img width="800" height="492" src="img/case-movsar.webp" alt="Сообщение от Мовсара в Telegram" loading="lazy" decoding="async"></figure>
 </article>
 </div>
 </div>
@@ -1055,13 +1066,13 @@ html{scroll-behavior:smooth}
 </section>
 
 <section id="tarify" class="s light">
-<img src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 110px; left: -36px; top: 220px; --r: 18deg">
-<img src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 80px; right: -20px; top: 60%; --r: -16deg; filter: blur(1.5px); opacity: 0.7">
+<img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 110px; left: -36px; top: 220px; --r: 18deg">
+<img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 80px; right: -20px; top: 60%; --r: -16deg; filter: blur(1.5px); opacity: 0.7">
 <div class="wrap">
 <div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Выбери свой формат</h2><p class="lead">Цены по предзаписи действуют до [25 декабря]. После окончания предзаписи стоимость всех тарифов вырастет на 25%.</p></div>
 <div class="tscroll"><div class="tgrid">
 <div class="tcard ">
-<div class="tvis"><div style="position: absolute; inset: 0; background: radial-gradient(closest-side at 50% 65%, #3A3A40, #16161A)"></div><img src="img/coin.webp" alt="" aria-hidden="true" class="coin" style="width: 44%; left: 28%; top: 14%; --r: -10deg"><span class="tag dk" style="position: absolute; left: 18px; top: 18px">Старт в P2P</span></div>
+<div class="tvis"><div style="position: absolute; inset: 0; background: radial-gradient(closest-side at 50% 65%, #3A3A40, #16161A)"></div><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin" style="width: 44%; left: 28%; top: 14%; --r: -10deg"><span class="tag dk" style="position: absolute; left: 18px; top: 18px">Старт в P2P</span></div>
 <div class="tbody">
 <div><h3 class="tname">Тариф — Стандарт</h3><p class="p tdesc">Всё, чтобы с нуля разобраться в P2P, выйти на биржи и начать зарабатывать — с картами и без них.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>01 Биржи: подбор, регистрация, верификация</li><li>02 База P2P: механика от А до Я</li><li>03 Классический P2P: карты без блокировок</li><li>04 Связки без карт: 5 связок 3–7%</li><li>Бонус: приватный канал сразу после оплаты</li></ul></div>
@@ -1075,7 +1086,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 <div class="tcard pop">
-<div class="tvis"><div style="position: absolute; inset: 0; background: radial-gradient(closest-side at 50% 65%, #FFB57A, #FF7A1A 70%, #E85F06)"></div><img src="img/coin.webp" alt="" aria-hidden="true" class="coin" style="width: 44%; left: 28%; top: 14%; --r: -10deg"><img src="img/coin.webp" alt="" aria-hidden="true" class="coin f2" style="width: 26%; left: 8%; top: 38%; --r: 14deg; opacity: 0.85"><span class="tag or" style="position: absolute; left: 18px; top: 18px">Популярный выбор</span></div>
+<div class="tvis"><div style="position: absolute; inset: 0; background: radial-gradient(closest-side at 50% 65%, #FFB57A, #FF7A1A 70%, #E85F06)"></div><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin" style="width: 44%; left: 28%; top: 14%; --r: -10deg"><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin f2" style="width: 26%; left: 8%; top: 38%; --r: 14deg; opacity: 0.85"><span class="tag or" style="position: absolute; left: 18px; top: 18px">Популярный выбор</span></div>
 <div class="tbody">
 <div><h3 class="tname">Тариф — Премиум</h3><p class="p tdesc">Полная база, международные связки и практика с кураторами в общем премиум-чате.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>01–04 Вся база тарифа Стандарт</li><li>05 Международные связки: 3 связки 3–10%</li><li>Общий премиум-чат с участниками и командой</li><li>3 созвона с кураторами в прямом эфире</li><li>Бонус: приватный канал сразу после оплаты</li></ul></div>
@@ -1089,7 +1100,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 <div class="tcard vip">
-<div class="tvis"><div style="position: absolute; inset: 0; background: radial-gradient(closest-side at 50% 80%, rgba(124,139,255,0.6), rgba(0,0,0,0) 100%), #15162A"></div><img src="img/person.webp" alt="" aria-hidden="true" style="position: absolute; left: 50%; top: 27%; width: 54%; transform: translateX(-50%)"><img src="img/coin.webp" alt="" aria-hidden="true" class="coin" style="width: 22%; right: 6%; top: 14%; --r: -14deg"><span class="tag vip" style="position: absolute; left: 18px; top: 18px">Максимум · мест ограничено</span></div>
+<div class="tvis"><div style="position: absolute; inset: 0; background: radial-gradient(closest-side at 50% 80%, rgba(124,139,255,0.6), rgba(0,0,0,0) 100%), #15162A"></div><img width="829" height="1500" src="img/person.webp" alt="" aria-hidden="true" style="position: absolute; left: 50%; top: 27%; width: 54%; transform: translateX(-50%)"><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin" style="width: 22%; right: 6%; top: 14%; --r: -14deg"><span class="tag vip" style="position: absolute; left: 18px; top: 18px">Максимум · мест ограничено</span></div>
 <div class="tbody">
 <div><h3 class="tname">Тариф — VIP</h3><p class="p tdesc">Вся программа целиком, постоянные клиенты, личное сопровождение кураторов и разбор твоей стратегии.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>01–05 Вся программа тарифа Премиум</li><li>06 Уникальные стратегии: спред 5–10%</li><li>07 ИП: работа в белую с сопровождением</li><li>08 Масштабирование: команда и объёмы</li><li>09 Постоянные клиенты: сделки 5–10%</li><li>Закрытый VIP-чат и 5 VIP-созвонов</li><li>Разбор стратегии ×2: до старта и через месяц</li><li>Отдельные кураторы на всём пути</li><li>Бонус: приватный канал сразу после оплаты</li></ul></div>
@@ -1117,7 +1128,7 @@ html{scroll-behavior:smooth}
 <a href="tel:+79898829447" style="font: 800 26px/1.2 Manrope, sans-serif; color: #FFFFFF; text-decoration: none">+7 989 882-94-47</a>
 <a href="https://t.me/ibn_yusupov_pitupi" class="ghost" style="align-self: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"></path><path d="m9 13 8-6"></path></svg>Написать в Telegram</a>
 </div>
-<figure class="q-photo"><img src="img/g3.webp" alt="Ибрахим Юсупов с телефоном"><figcaption><b>Ибрахим Юсупов</b><span>автор курса</span></figcaption></figure>
+<figure class="q-photo"><img width="982" height="985" src="img/g3.webp" alt="Ибрахим Юсупов с телефоном"><figcaption><b>Ибрахим Юсупов</b><span>автор курса</span></figcaption></figure>
 </div>
 <div style="min-width: 0"><div class="af lead-form" data-tariff="Премиум" style="width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 32px; box-shadow: 0 30px 90px rgba(0,0,0,0.55)">
 <form class="af-form" novalidate style="display: flex; flex-direction: column; gap: 20px; margin: 0">
@@ -1156,7 +1167,7 @@ html{scroll-behavior:smooth}
 
 <section id="avtor" class="s light">
 <div class="wrap a-grid">
-<div class="a-photo"><div class="halo" aria-hidden="true"></div><img src="img/person.webp" alt="Ибрахим Юсупов" style="position: absolute; left: 50%; top: 7%; width: 80%; transform: translateX(-50%)"></div>
+<div class="a-photo"><div class="halo" aria-hidden="true"></div><img width="829" height="1500" src="img/person.webp" alt="Ибрахим Юсупов" style="position: absolute; left: 50%; top: 7%; width: 80%; transform: translateX(-50%)"></div>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <div class="sh" style="align-items: flex-start"><h2 class="h2">Ибрахим Юсупов</h2><p class="lead">[Короткая биография: сколько лет в P2P, обороты, команда, результаты первого потока.]</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://t.me/ibnyusupow_p2p" class="ghost lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"></path><path d="m9 13 8-6"></path></svg>Telegram-канал</a><a href="https://instagram.com/ibnyusupov" class="ghost lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"></path></svg>Instagram</a></div>
@@ -1178,6 +1189,6 @@ html{scroll-behavior:smooth}
 </div>
 </footer>
 </div>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>

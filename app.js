@@ -21,6 +21,29 @@
     });
   })();
 
+  // ---------- Скелетон загрузки для картинок и видео ----------
+  (function () {
+    var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    function fail(img) {
+      if (img.dataset.skFail) return;
+      img.dataset.skFail = '1';
+      var w = img.getAttribute('width'), h = img.getAttribute('height');
+      if (w && h) img.style.aspectRatio = w + '/' + h;
+      img.classList.add('sk');
+      img.src = BLANK;
+    }
+    function watch(img) {
+      if (img.complete && img.naturalWidth > 0) return;
+      if (img.complete) { fail(img); return; }
+      img.classList.add('sk');
+      img.addEventListener('load', function () { if (!img.dataset.skFail) img.classList.remove('sk'); });
+      img.addEventListener('error', function () { fail(img); });
+    }
+    var imgs = document.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) watch(imgs[i]);
+    var fr = document.querySelectorAll('.vplayer iframe');
+    for (var k = 0; k < fr.length; k++) fr[k].addEventListener('load', function () { this.parentNode.classList.add('ld'); });
+  })();
   // Приём заявок: Cloudflare Worker бота (yusupov-funnel). Секретов на сайте нет: подпись sig приходит готовой в ссылке из бота.
   var API = 'https://yusupov-funnel.abc-absu.workers.dev';
   var root = document.querySelector('.root') || document.body;
