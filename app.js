@@ -232,6 +232,8 @@
     window.addEventListener('resize', onScroll);
     root.querySelectorAll(SEL).forEach(function (el) {
       if (el.closest('#MODAL,#MENU')) return;
+      // Внутри горизонтальной ленты сдвиг по вертикали растягивает ленту, и карточки начинают «гулять» под пальцем — анимируем ленту целиком.
+      var tr = el.closest('.track'); if (tr) { if (anims.has(tr)) return; el = tr; }
       var d = Object.keys(DELAY).find(function (k) { return el.classList.contains(k); });
       var a = el.animate([{ opacity: 0, translate: '0 100px' }, { opacity: 1, translate: '0 0' }], { duration: 1150, delay: d ? DELAY[d] : 0, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
       a.pause(); anims.set(el, a);
