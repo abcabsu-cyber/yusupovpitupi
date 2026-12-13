@@ -1,5 +1,22 @@
 'use strict';
 (function () {
+  // ---------- Карточки «Что ты получишь»: переворот (в начале, чтобы ничто выше не мешало) ----------
+  (function () {
+    function set(card, on) {
+      var f = card.querySelector('.ben-f'), b = card.querySelector('.ben-b');
+      card.classList.toggle('on', on);
+      if ('inert' in f) { f.inert = on; b.inert = !on; } else { b.setAttribute('aria-hidden', on ? 'false' : 'true'); f.setAttribute('aria-hidden', on ? 'true' : 'false'); }
+      var btn = (on ? b : f).querySelector('.ben-btn');
+      if (btn && card.contains(document.activeElement)) setTimeout(function () { try { btn.focus({ preventScroll: true }); } catch (e) {} }, 50);
+    }
+    var cards = document.querySelectorAll('.ben');
+    for (var i = 0; i < cards.length; i++) set(cards[i], false);
+    document.addEventListener('click', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('.ben') : null;
+      if (card) set(card, !card.classList.contains('on'));
+    });
+  })();
+
   // Приём заявок: Cloudflare Worker бота (yusupov-funnel). Секретов на сайте нет: подпись sig приходит готовой в ссылке из бота.
   var API = 'https://yusupov-funnel.abc-absu.workers.dev';
   var root = document.querySelector('.root') || document.body;
@@ -165,19 +182,6 @@
       .finally(function () { clearTimeout(timer); });
   }
   document.querySelectorAll('.lead-form').forEach(initForm);
-
-  // ---------- Карточки «Что ты получишь»: переворот ----------
-  document.querySelectorAll('.ben').forEach(function (card) {
-    var f = card.querySelector('.ben-f'), b = card.querySelector('.ben-b');
-    function set(on) {
-      card.classList.toggle('on', on);
-      if ('inert' in f) { f.inert = on; b.inert = !on; } else { b.setAttribute('aria-hidden', on ? 'false' : 'true'); }
-      var btn = (on ? b : f).querySelector('.ben-btn');
-      if (btn && card.contains(document.activeElement)) setTimeout(function () { btn.focus({ preventScroll: true }); }, 50);
-    }
-    set(false);
-    card.addEventListener('click', function () { set(!card.classList.contains('on')); });
-  });
 
   // ---------- Появление блоков при прокрутке (только телефон) ----------
   var mq = window.matchMedia('(max-width: 640px) and (prefers-reduced-motion: no-preference)');

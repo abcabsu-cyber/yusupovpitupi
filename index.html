@@ -663,9 +663,9 @@ html{scroll-behavior:smooth}
 .bens-s{overflow:hidden}
 .bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:12px 0 8px}
 .ben{position:relative;aspect-ratio:1.42/1;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ben-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,1,.36,1)}
+.ben-in{position:absolute;inset:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,1,.36,1)}
 .ben.on .ben-in{transform:rotateY(180deg)}
-.ben-f,.ben-b{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ben-f,.ben-b{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg)}
 .ben-f{box-shadow:0 44px 80px -44px rgba(0,0,0,.85)}
 .ben-b{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px 26px 20px;box-shadow:0 44px 80px -44px rgba(0,0,0,.85)}
 .ben-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:radial-gradient(120% 130% at 0% 0%,rgba(255,255,255,.075),rgba(255,255,255,.025) 55%,rgba(255,255,255,.012)),#151312;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05);z-index:0}
@@ -682,7 +682,7 @@ html{scroll-behavior:smooth}
 .ben-btn:active{transform:scale(.97)}
 .ben-btn:focus-visible{outline:2px solid #FF8A2B;outline-offset:3px}
 .ben-ic{display:inline-grid;place-items:center;color:#FF8A2B}
-.ben-ic svg{width:16px;height:16px}
+.ben-ic svg{width:20px;height:17px}.ben-f .ben-ic svg{width:21px;height:18px}.ben-b .ben-ic svg{width:16px;height:16px}
 .ben-btn.ben-back{position:relative;left:auto;bottom:auto;margin-top:auto;min-width:0;padding:12px 22px 12px 18px}
 .bo{position:absolute;z-index:2;pointer-events:none;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));animation:benBob 6s ease-in-out infinite;--r:0deg;transform:rotate(var(--r))}
 @keyframes benBob{50%{translate:0 -7px}}
@@ -807,7 +807,7 @@ html{scroll-behavior:smooth}
 <img src="img/f-wallet.webp" alt="" aria-hidden="true" class="bo ob">
 <img src="img/f-coins.webp" alt="" aria-hidden="true" class="bo oa">
 <h3 class="ben-t">Дополнительный <em>заработок</em></h3>
-<button type="button" class="ben-btn" aria-label="Дополнительный заработок — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
+<button type="button" class="ben-btn" aria-label="Дополнительный заработок — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.1 14.9A9.5 7 0 1 1 22.9 14.9"/><path d="M26.7 13.1L22.9 14.9L22.05 10.8"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
 </div>
 <div class="ben-b">
 <div class="ben-bg" aria-hidden="true"></div>
@@ -825,7 +825,7 @@ html{scroll-behavior:smooth}
 <img src="img/f-chat.webp" alt="" aria-hidden="true" class="bo ob">
 <img src="img/f-calendar.webp" alt="" aria-hidden="true" class="bo oa">
 <h3 class="ben-t">Работа на <em>самого себя</em></h3>
-<button type="button" class="ben-btn" aria-label="Работа на самого себя — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
+<button type="button" class="ben-btn" aria-label="Работа на самого себя — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.1 14.9A9.5 7 0 1 1 22.9 14.9"/><path d="M26.7 13.1L22.9 14.9L22.05 10.8"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
 </div>
 <div class="ben-b">
 <div class="ben-bg" aria-hidden="true"></div>
@@ -843,7 +843,7 @@ html{scroll-behavior:smooth}
 <img src="img/f-chart-up.webp" alt="" aria-hidden="true" class="bo ob">
 <img src="img/f-percent.webp" alt="" aria-hidden="true" class="bo oa">
 <h3 class="ben-t">Заработок <em>без потолка</em></h3>
-<button type="button" class="ben-btn" aria-label="Заработок без потолка — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
+<button type="button" class="ben-btn" aria-label="Заработок без потолка — подробнее"><span class="ben-ic" aria-hidden="true"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.1 14.9A9.5 7 0 1 1 22.9 14.9"/><path d="M26.7 13.1L22.9 14.9L22.05 10.8"/></svg></span><span class="ben-bt">Нажми сюда</span></button>
 </div>
 <div class="ben-b">
 <div class="ben-bg" aria-hidden="true"></div>
@@ -1150,6 +1150,6 @@ html{scroll-behavior:smooth}
 </div>
 </footer>
 </div>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
