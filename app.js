@@ -210,6 +210,28 @@
   }
   document.querySelectorAll('.lead-form').forEach(initForm);
 
+  // ---------- Программа: карточки одной высоты, короткие чуть крупнее шрифтом ----------
+  (function () {
+    var mods = [].slice.call(document.querySelectorAll('#programma .mod'));
+    if (!mods.length) return;
+    var MIN = 13.5, MAX = 16.5, t = 0;
+    function natural(m) { m.classList.add('fit'); var h = m.offsetHeight; m.classList.remove('fit'); return h; }
+    function size(m, px) { m.querySelector('.dots-l').style.fontSize = px ? px + 'px' : ''; }
+    function fit() {
+      mods.forEach(function (m) { size(m, 0); });
+      var target = Math.max.apply(null, mods.map(function (m) { size(m, MIN); return natural(m); }));
+      mods.forEach(function (m) {
+        var lo = MIN, hi = MAX;
+        for (var i = 0; i < 7; i++) { var mid = (lo + hi) / 2; size(m, mid); if (natural(m) <= target) lo = mid; else hi = mid; }
+        size(m, Math.max(MIN, Math.floor(lo * 4) / 4));
+      });
+    }
+    function later() { clearTimeout(t); t = setTimeout(fit, 150); }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', later);
+  })();
+
   // ---------- Появление блоков при прокрутке (только телефон) ----------
   var mq = window.matchMedia('(max-width: 640px) and (prefers-reduced-motion: no-preference)');
   var anims = null, live = [], raf = 0;
