@@ -661,6 +661,21 @@ html{scroll-behavior:smooth}
 </style>
 <style id="video-css">.vplayer{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:#0E0E10;transform:translateZ(0)}.vplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.v1{top:-26px;left:-32px}.v2{bottom:-26px;right:-32px}@media (max-width:640px){.vplayer{border-radius:22px}}</style>
 <style id="cases-css">.h3-thin{font-size:.5em;font-weight:300;white-space:nowrap;color:#77777E;letter-spacing:-.01em}</style>
+<style id="cases2-css">.cases .case{gap:18px}
+.case-h{display:flex;align-items:center;gap:12px}
+.case-ava{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#FFB27A,#FF7A1A);color:#fff;font:800 19px/1 Manrope,sans-serif;box-shadow:0 8px 18px -8px rgba(255,122,26,.7)}
+.case-n{display:block;font:800 17px/1.2 Manrope,sans-serif;color:#111}
+.case-c{font:500 13px/1.3 Manrope,sans-serif;color:#77777E}
+.case-ba{display:flex;flex-direction:column;gap:10px}
+.case-ba p{margin:0;font:500 14.5px/1.45 Manrope,sans-serif;color:#5F5F66}
+.case-ba .case-now{color:#111}.case-now b{font-weight:800;color:#E85F06}
+.case-lb{display:inline-block;margin-right:8px;padding:3px 9px;border-radius:999px;font:700 11px/1.3 Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px;background:#F1F0EC;color:#77777E}
+.case-now .case-lb{background:#FFF1E6;color:#E85F06}
+.case-shot{margin:auto 0 0;aspect-ratio:3/2;border-radius:18px;padding:10px;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 0%,#2A2131,#0E0C12 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.case-shot img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+@media (min-width:1025px){.track.cases{flex-wrap:wrap;justify-content:center;overflow:visible;scroll-snap-type:none;gap:24px}.track.cases>*{flex:0 0 calc((100% - 48px)/3)}}
+.nw{white-space:nowrap}
+</style>
 <style id="ben-css">
 .bens-s{overflow:hidden}
 .bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:12px 0 8px}
@@ -894,43 +909,37 @@ html{scroll-behavior:smooth}
 <div class="ohead" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 88px 0 24px">
 <h3 class="h3" style="font-size: 28px">Кейсы учеников <span class="h3-thin">декабрьский поток</span></h3>
 </div>
-<div class="track" data-ref="setTrack">
-<div class="lcard case">
-<div style="display: flex; align-items: center; gap: 12px"><span class="ava"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.8c1.9.7 3 2.5 3.5 5.2"></path></svg></span><div><b style="display: block; font: 800 16px/1.2 Manrope, sans-serif; color: #111111">[Имя]</b><span style="font: 500 13px Manrope, sans-serif; color: #77777E">[Город, возраст]</span></div></div>
-<p class="cba"><span>Было: [доход]</span><b>Стало: [доход]</b></p>
-<p class="p" style="color: #5F5F66; margin: 0">[С чего начинал, что получилось, за какой срок.]</p>
-<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: #F1F0EC; display: flex; align-items: center; justify-content: center; color: #9A9AA0; font: 600 13px Manrope, sans-serif">Скрин сообщения</div>
-</div>
-<div class="lcard case">
-<div style="display: flex; align-items: center; gap: 12px"><span class="ava"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.8c1.9.7 3 2.5 3.5 5.2"></path></svg></span><div><b style="display: block; font: 800 16px/1.2 Manrope, sans-serif; color: #111111">[Имя]</b><span style="font: 500 13px Manrope, sans-serif; color: #77777E">[Город, возраст]</span></div></div>
-<p class="cba"><span>Было: [доход]</span><b>Стало: [доход]</b></p>
-<p class="p" style="color: #5F5F66; margin: 0">[С чего начинал, что получилось, за какой срок.]</p>
-<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: #F1F0EC; display: flex; align-items: center; justify-content: center; color: #9A9AA0; font: 600 13px Manrope, sans-serif">Скрин сообщения</div>
-</div>
-<div class="lcard case">
-<div style="display: flex; align-items: center; gap: 12px"><span class="ava"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.8c1.9.7 3 2.5 3.5 5.2"></path></svg></span><div><b style="display: block; font: 800 16px/1.2 Manrope, sans-serif; color: #111111">[Имя]</b><span style="font: 500 13px Manrope, sans-serif; color: #77777E">[Город, возраст]</span></div></div>
-<p class="cba"><span>Было: [доход]</span><b>Стало: [доход]</b></p>
-<p class="p" style="color: #5F5F66; margin: 0">[С чего начинал, что получилось, за какой срок.]</p>
-<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: #F1F0EC; display: flex; align-items: center; justify-content: center; color: #9A9AA0; font: 600 13px Manrope, sans-serif">Скрин сообщения</div>
-</div>
-<div class="lcard case">
-<div style="display: flex; align-items: center; gap: 12px"><span class="ava"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.8c1.9.7 3 2.5 3.5 5.2"></path></svg></span><div><b style="display: block; font: 800 16px/1.2 Manrope, sans-serif; color: #111111">[Имя]</b><span style="font: 500 13px Manrope, sans-serif; color: #77777E">[Город, возраст]</span></div></div>
-<p class="cba"><span>Было: [доход]</span><b>Стало: [доход]</b></p>
-<p class="p" style="color: #5F5F66; margin: 0">[С чего начинал, что получилось, за какой срок.]</p>
-<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: #F1F0EC; display: flex; align-items: center; justify-content: center; color: #9A9AA0; font: 600 13px Manrope, sans-serif">Скрин сообщения</div>
-</div>
-<div class="lcard case">
-<div style="display: flex; align-items: center; gap: 12px"><span class="ava"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.8c1.9.7 3 2.5 3.5 5.2"></path></svg></span><div><b style="display: block; font: 800 16px/1.2 Manrope, sans-serif; color: #111111">[Имя]</b><span style="font: 500 13px Manrope, sans-serif; color: #77777E">[Город, возраст]</span></div></div>
-<p class="cba"><span>Было: [доход]</span><b>Стало: [доход]</b></p>
-<p class="p" style="color: #5F5F66; margin: 0">[С чего начинал, что получилось, за какой срок.]</p>
-<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: #F1F0EC; display: flex; align-items: center; justify-content: center; color: #9A9AA0; font: 600 13px Manrope, sans-serif">Скрин сообщения</div>
-</div>
-<div class="lcard case">
-<div style="display: flex; align-items: center; gap: 12px"><span class="ava"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.8c1.9.7 3 2.5 3.5 5.2"></path></svg></span><div><b style="display: block; font: 800 16px/1.2 Manrope, sans-serif; color: #111111">[Имя]</b><span style="font: 500 13px Manrope, sans-serif; color: #77777E">[Город, возраст]</span></div></div>
-<p class="cba"><span>Было: [доход]</span><b>Стало: [доход]</b></p>
-<p class="p" style="color: #5F5F66; margin: 0">[С чего начинал, что получилось, за какой срок.]</p>
-<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; background: #F1F0EC; display: flex; align-items: center; justify-content: center; color: #9A9AA0; font: 600 13px Manrope, sans-serif">Скрин сообщения</div>
-</div>
+<div class="track cases" data-ref="setTrack">
+<article class="lcard case">
+<div class="case-h"><span class="case-ava" aria-hidden="true">Б</span><div><b class="case-n">Бейбулат</b><span class="case-c">Тверь, 24 года</span></div></div>
+<div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Основная работа, а&nbsp;свободное время уходило впустую и&nbsp;не&nbsp;приносило ни&nbsp;рубля.</p><p class="case-now"><span class="case-lb">Стало</span>Освоил P2P с&nbsp;нуля и&nbsp;вышел на&nbsp;<b><span class="nw">3–10</span>&nbsp;тыс.&nbsp;₽ чистыми в&nbsp;день</b>&nbsp;— без использования карт.</p></div>
+<figure class="case-shot"><img src="img/case-beybulat.webp" alt="Сообщение от Бейбулата в Telegram" loading="lazy" decoding="async"></figure>
+</article>
+<article class="lcard case">
+<div class="case-h"><span class="case-ava" aria-hidden="true">А</span><div><b class="case-n">Асхаб</b><span class="case-c">Назрань, 20 лет</span></div></div>
+<div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Учёба, а&nbsp;между занятиями&nbsp;— часы, которые съедали рилсы и&nbsp;YouTube.</p><p class="case-now"><span class="case-lb">Стало</span>Всего за&nbsp;2&nbsp;недели теории, ещё до&nbsp;практики, заработал <b>20&nbsp;тыс.&nbsp;₽ чистыми</b>.</p></div>
+<figure class="case-shot"><img src="img/case-askhab.webp" alt="Сообщение от Асхаба в Telegram" loading="lazy" decoding="async"></figure>
+</article>
+<article class="lcard case">
+<div class="case-h"><span class="case-ava" aria-hidden="true">С</span><div><b class="case-n">Саид</b><span class="case-c">Казань, 28 лет</span></div></div>
+<div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Прошёл 3&nbsp;обучения по&nbsp;арбитражу у&nbsp;«недоколлег»&nbsp;— и&nbsp;не&nbsp;получил никакого результата.</p><p class="case-now"><span class="case-lb">Стало</span>На&nbsp;<b>3-й день курса получил мейкера без залога</b>. Понял, что здесь информации в&nbsp;десятки раз больше, чем во&nbsp;всех прошлых обучениях.</p></div>
+<figure class="case-shot"><img src="img/case-said.webp" alt="Сообщение от Саида в Telegram" loading="lazy" decoding="async"></figure>
+</article>
+<article class="lcard case">
+<div class="case-h"><span class="case-ava" aria-hidden="true">М</span><div><b class="case-n">Майбек</b><span class="case-c">Москва, 18 лет</span></div></div>
+<div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Студент: свободное время есть, но&nbsp;из-за учёбы на&nbsp;работу не&nbsp;устроишься.</p><p class="case-now"><span class="case-lb">Стало</span>Учится и&nbsp;делает <b>2&nbsp;тыс.&nbsp;₽ в&nbsp;день за&nbsp;<span class="nw">2–3</span>&nbsp;часа</b>&nbsp;— с&nbsp;минимальным депозитом.</p></div>
+<figure class="case-shot"><img src="img/case-maybek.webp" alt="Сообщение от Майбека в Telegram" loading="lazy" decoding="async"></figure>
+</article>
+<article class="lcard case">
+<div class="case-h"><span class="case-ava" aria-hidden="true">М</span><div><b class="case-n">Мирзо</b><span class="case-c">Душанбе, 23 года</span></div></div>
+<div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Менеджер в&nbsp;магазине техники с&nbsp;8&nbsp;до&nbsp;18. Свободного времени много, но&nbsp;оно никак не&nbsp;работало на&nbsp;него.</p><p class="case-now"><span class="case-lb">Стало</span>Работает в&nbsp;обед, по&nbsp;пути на&nbsp;работу и&nbsp;вечером. За&nbsp;4&nbsp;недели вышел на&nbsp;<b><span class="nw">6–7%</span> от&nbsp;депозита в&nbsp;день</b>.</p></div>
+<figure class="case-shot"><img src="img/case-mirzo.webp" alt="Сообщение от Мирзо в Telegram" loading="lazy" decoding="async"></figure>
+</article>
+<article class="lcard case">
+<div class="case-h"><span class="case-ava" aria-hidden="true">М</span><div><b class="case-n">Мовсар</b><span class="case-c">Грозный, 25 лет</span></div></div>
+<div class="case-ba"><p class="case-was"><span class="case-lb">Было</span>Разнорабочий в&nbsp;родном городе: тяжёлый труд и&nbsp;нестабильный заработок.</p><p class="case-now"><span class="case-lb">Стало</span><b>Почти 100&nbsp;тыс.&nbsp;₽ чистыми за&nbsp;4&nbsp;недели</b>&nbsp;— без карт.</p></div>
+<figure class="case-shot"><img src="img/case-movsar.webp" alt="Сообщение от Мовсара в Telegram" loading="lazy" decoding="async"></figure>
+</article>
 </div>
 </div>
 </section>
