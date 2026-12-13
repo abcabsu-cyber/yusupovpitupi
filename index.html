@@ -771,9 +771,9 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 .st-b b{font:800 clamp(30px,8cqw,40px)/.9 Manrope,sans-serif;letter-spacing:-.05em;text-shadow:0 2px 10px rgba(0,0,0,.25)}
 .st-b i{margin-top:4px;font:800 clamp(8.5px,2cqw,10px)/1 Manrope,sans-serif;font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78)}
 /* 1 — фото */
-.s1 .st-v{overflow:hidden;border-radius:28px 0 0 28px}
-.st-ph{position:absolute;left:50%;top:5%;width:auto;max-width:none;height:122%;translate:-50% 0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
-.s1 .st-v::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,rgba(21,19,18,.85))}
+.s1 .st-v{clip-path:inset(0 -200% 0 0 round 28px 0 0 28px)}
+.st-ph{position:absolute;left:42%;-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent 88%);mask-image:linear-gradient(90deg,#000 60%,transparent 88%);top:5%;width:auto;max-width:none;height:122%;translate:-50% 0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.s1 .st-v::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,rgba(21,19,18,.85));-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
 .s1 .st-b{left:4%;bottom:6%;--r:-10deg}
 .s1 .bo{width:14cqw;right:-2%;bottom:22%;--r:12deg;animation-delay:-2s}
 /* 2 — ордера */
@@ -815,7 +815,7 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 .s4 .bo{width:14cqw;right:4%;bottom:4%;--r:8deg;animation-delay:-1.5s}
 @media (prefers-reduced-motion:reduce){.st-b,.st-o,.st-n,.st-mer{animation:none}}
 @media (max-width:980px){.stg{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
-@media (max-width:640px){.stg{gap:34px;margin-top:10px}.stc{min-height:0;border-radius:24px}.stc>.ben-bg{clip-path:inset(0 round 24px)}.s1 .st-v{border-radius:24px 0 0 24px}.s3 .st-v{clip-path:inset(-40% 0 0 -200% round 0 24px 24px 0)}
+@media (max-width:640px){.stg{gap:34px;margin-top:10px}.stc{min-height:0;border-radius:24px}.stc>.ben-bg{clip-path:inset(0 round 24px)}.s1 .st-v{clip-path:inset(0 -200% 0 0 round 24px 0 0 24px)}.s3 .st-v{clip-path:inset(-40% 0 0 -200% round 0 24px 24px 0)}
 .st-t{gap:10px;padding:24px 18px 24px 4px}.rv .st-t{padding:24px 4px 24px 18px}.s4 .st-t{padding-top:16px}.st-band{margin-top:22px;padding:14px 16px 14px 18px}.st-pill{padding:10px 14px}}
 @media (max-width:640px){.s2 .st-b{right:auto;left:-4%;top:-7%;--r:-9deg}.st-o{width:90%;padding:9px 10px;border-radius:13px;font-size:10.5px}.st-o.o2{display:none}.st-o.o1{left:-4%;top:22%}.st-o.o3{left:2%;top:52%}.st-mer{left:auto;right:2%;top:auto;bottom:5%}.st-o i{display:none}}
 @media (max-width:370px){.st-t .p{font-size:13px}}
@@ -1064,8 +1064,8 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <article class="stc s3 rv">
 <div class="ben-bg" aria-hidden="true"></div>
 <div class="st-t">
-<h3 class="h3">Отрабатываешь связки на&nbsp;практике</h3>
-<p class="p">Приезжаешь на&nbsp;практику <b>в&nbsp;Москву или Махачкалу</b>. Я&nbsp;и&nbsp;кураторы разбираем с&nbsp;тобой <b>сделки без карт</b> и&nbsp;показываем, как работать с&nbsp;картами с&nbsp;учётом риска блокировок. <b>Не&nbsp;можешь приехать? Те&nbsp;же связки отрабатываешь онлайн.</b></p>
+<h3 class="h3">Отрабатываешь связки онлайн</h3>
+<p class="p">Подключаешься к&nbsp;практике <b>из&nbsp;дома</b>. Проводишь сделки <b>с&nbsp;картами и&nbsp;без карт</b>. Мы&nbsp;с&nbsp;кураторами разбираем твои сделки и&nbsp;показываем, где и&nbsp;что поправить. <b>Отрабатываешь каждый шаг, пока не&nbsp;сможешь провести сделку сам.</b></p>
 </div>
 <div class="st-v" aria-hidden="true">
 <div class="st-phone"><div class="st-scr"><b>P2P Trading</b><div class="st-tabs"><i>Buy</i><i>Sell</i></div>
