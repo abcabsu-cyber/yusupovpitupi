@@ -195,6 +195,29 @@ html{scroll-behavior:smooth}
 .pop .tx li{color:#6B6B72}
 .tdep{margin:0;font:800 15px/1.4 Manrope,sans-serif}
 .tdep span{font-weight:500;color:#77777E}
+.tonly{position:relative;border-radius:18px;padding:14px 16px 16px}
+.tonly .tol{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:5px 10px;border-radius:99px;font:800 10.5px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.tonly .tot{margin:0 0 10px;font:800 16px/1.3 Manrope,sans-serif}
+.tonly .tot em{font-style:normal}
+.tob{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font:500 14px/1.45 Manrope,sans-serif}
+.tob li{position:relative;padding-left:18px}
+.tob li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor}
+.tob b{font-weight:800}
+.tonly.off{padding:4px 0 0;color:#A3A3A8}
+.tonly.off .tot,.tonly.off li{text-decoration:line-through;text-decoration-thickness:1.5px}
+.tonly.off .tol{background:#F3F1EC;color:#8A8A90}
+.pop .tonly.off,.vip .tonly.off{color:#6B6B72}
+.pop .tonly.off .tol{background:rgba(255,255,255,.07);color:#8A8A90}
+.tonly.on .tot em{color:var(--oa)}
+.tonly.on .tol{background:var(--ob);color:var(--oa)}
+.tonly.on .tob b{color:#fff}
+.pop .tonly.on{--oa:#FF9A4A;--ob:rgba(255,122,26,.16);background:linear-gradient(160deg,rgba(255,122,26,.16),rgba(255,122,26,.04));border:1.5px solid rgba(255,122,26,.45);box-shadow:0 18px 40px -24px rgba(255,122,26,.7)}
+.vip .tonly.on{--oa:#AEB8FF;--ob:rgba(124,139,255,.2);background:linear-gradient(160deg,rgba(124,139,255,.2),rgba(124,139,255,.05));border:1.5px solid rgba(124,139,255,.5);box-shadow:0 18px 40px -24px rgba(91,108,255,.8)}
+.tonly.on .tod,.tonly.on .tob{color:rgba(255,255,255,.82)}
+.tonly .tod{margin:0;font:500 14px/1.45 Manrope,sans-serif}
+.tonly .tot+.tod{margin-top:-2px}
+.tern{font:500 14.5px/1.55 Manrope,sans-serif}
+.tres .tern b{display:inline;font:800 14.5px/1.55 Manrope,sans-serif}
 .tres{margin-top:auto;padding-top:16px;border-top:1px solid #F0EEE8}
 .tres p{margin:0 0 6px;font:700 13px/1.2 Manrope,sans-serif;color:#C2410C}
 .tres b{display:block;font:500 12px/1.5 Manrope,sans-serif}
@@ -1288,8 +1311,9 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <div class="tbody">
 <div><h3 class="tname">Тариф — Стандарт</h3><p class="p tdesc">Всё, чтобы с нуля разобраться в P2P, выйти на биржи и начать зарабатывать — с картами и без них.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>01 Биржи: подбор, регистрация, верификация</li><li>02 База P2P: механика от А до Я</li><li>03 Классический P2P: карты без блокировок</li><li>04 Связки без карт: 5 связок 3–7%</li></ul></div>
-<div><p class="tq no">Что не входит?</p><ul class="tx"><li>05 Международные связки</li><li>06 ИП и работа в белую</li><li>07 Уникальные связки</li><li>08 Постоянные клиенты</li><li>09 Масштабирование</li><li>Чат участников и созвоны с кураторами</li></ul></div>
-<div class="tres"><p>Ожидаемый результат</p><b>Поймёшь P2P от А до Я — не только какие кнопки нажимать, а логику и суть ниши. Освоишь связки 3–7% и начнёшь самостоятельно работать без карт</b></div>
+<div><p class="tq no">Что не входит?</p><ul class="tx"><li>Обучение международке</li><li>Обучение уникальным связкам</li><li>Отрисовка для мерчантов</li><li>Отрисовка доков для 100% защиты от мошенников</li><li>Пробив данных от мошенников</li><li>Личное обучение 1×1 под контролем Ибрахима и его партнёров из команды</li></ul></div>
+<div class="tonly off"><span class="tol"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Только в VIP</span><p class="tot"><em>Только на практикуме Ибрахима Юсупова.</em><br>Обучение P2P по ИП</p><ul class="tob"><li><b>Тот самый 100% законный арбитраж.</b> Работа через ИП и налоги</li><li>Работа с <b>постоянными клиентами.</b> Те самые <b>крупные сделки</b> внутри РФ или за границей</li><li><b>Масштабирование</b> — как выстроить команду, как у меня</li></ul></div>
+<div class="tres"><p>Ожидаемый результат</p><div class="tern"><b>2–5 тысяч ₽</b> в день для новичка<br><b>5–10 тысяч ₽</b> в день для опытного</div></div>
 </div>
 <div class="tfoot">
 <div class="price"><s>14 990 ₽</s><span aria-hidden="true">»</span><b>9 990 ₽</b></div>
@@ -1301,8 +1325,10 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <div class="tbody">
 <div><h3 class="tname">Тариф — Премиум</h3><p class="p tdesc">Полная база, международные связки и практика с кураторами в общем премиум-чате.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>Всё из тарифа Стандарт</li><li>05 Международные связки: 3 связки 3–10%</li><li>Общий премиум-чат с участниками и командой</li><li>3 созвона с кураторами в прямом эфире</li></ul></div>
-<div><p class="tq no">Что не входит?</p><ul class="tx"><li>06 ИП и работа в белую</li><li>07 Уникальные связки</li><li>08 Постоянные клиенты</li><li>09 Масштабирование</li><li>Разбор стратегии и отдельные кураторы</li></ul></div>
-<div class="tres"><p>Ожидаемый результат</p><b>Освоишь P2P как полноценную профессию и начнёшь работать без карт вместе с кураторами. Выйдешь на международный рынок в самых востребованных странах со связками 3–10%</b></div>
+<div class="tonly on"><span class="tol"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"></path></svg>Только в Премиум и VIP</span><p class="tot">Международные <em>связки 3–10%</em></p><p class="tod">Выходишь на P2P-рынки самых востребованных стран: меньше конкуренции, выше спред и никакой привязки к российским картам</p></div>
+<div><p class="tq no">Что не входит?</p>
+<div class="tonly off"><span class="tol"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Только в VIP</span><p class="tot"><em>Только на практикуме Ибрахима Юсупова.</em><br>Обучение P2P по ИП</p><ul class="tob"><li><b>Тот самый 100% законный арбитраж.</b> Работа через ИП и налоги</li><li>Работа с <b>постоянными клиентами.</b> Те самые <b>крупные сделки</b> внутри РФ или за границей</li><li><b>Масштабирование</b> — как выстроить команду, как у меня</li></ul></div></div>
+<div class="tres"><p>Ожидаемый результат</p><div class="tern"><b>3–10 тысяч ₽</b> в день для новичка<br><b>5–15 тысяч ₽</b> в день для опытного</div></div>
 </div>
 <div class="tfoot">
 <div class="price"><s>39 990 ₽</s><span aria-hidden="true">»</span><b>24 990 ₽</b></div>
@@ -1313,9 +1339,11 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <div class="tvis"><div class="tv-bg" aria-hidden="true"></div><img width="829" height="1500" src="img/person.webp" alt="" aria-hidden="true" class="tv-ph"><img width="286" height="289" src="img/f-target.webp" alt="" aria-hidden="true" class="bo tv-b" style="--r:-10deg"><img width="307" height="322" src="img/f-shield.webp" alt="" aria-hidden="true" class="bo tv-a" style="--r:10deg"><span class="ttag">Максимум · мест ограничено</span></div>
 <div class="tbody">
 <div><h3 class="tname">Тариф — VIP</h3></div>
-<div><p class="tq">Что входит?</p><ul class="tl"><li>Всё из тарифов Стандарт и Премиум</li><li>06 ИП: работа в белую с сопровождением</li><li>07 Уникальные связки: спред 5–10%</li><li>08 Постоянные клиенты: сделки 5–10%</li><li>09 Масштабирование: команда и объёмы</li><li>Закрытый VIP-чат и 5 VIP-созвонов</li><li>Разбор стратегии ×2: до старта и через месяц</li><li>Отдельные кураторы на всём пути</li></ul></div>
+<div><p class="tq">Что входит?</p><ul class="tl"><li>Всё из тарифов Стандарт и Премиум</li><li>07 Уникальные связки: спред 5–10%</li><li>08 Постоянные клиенты: сделки 5–10%</li><li>09 Масштабирование: команда и объёмы</li><li>Закрытый VIP-чат и 5 VIP-созвонов</li></ul></div>
+<div class="tonly on"><span class="tol"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"></path></svg>Есть только в VIP</span><p class="tot"><em>Только на практикуме Ибрахима Юсупова.</em><br>Обучение P2P по ИП</p><ul class="tob"><li><b>Тот самый 100% законный арбитраж.</b> Работа через ИП и налоги</li><li>Работа с <b>постоянными клиентами.</b> Те самые <b>крупные сделки</b> внутри РФ или за границей</li><li><b>Масштабирование</b> — как выстроить команду, как у меня</li></ul></div>
+<div class="tonly on"><span class="tol"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"></path></svg>Только в VIP</span><p class="tot">Личное <em>сопровождение</em></p><p class="tod">Отдельные кураторы на всём пути и разбор твоей стратегии дважды — до старта и через месяц</p></div>
 
-<div class="tres"><p>Ожидаемый результат</p><b>Освоишь профессию P2P без карт и выйдешь на самые востребованные международные рынки. Научишься работать в белую с налогами, находить крупные сделки с постоянными клиентами на 5–10% и масштабироваться в команду — как у меня</b></div>
+<div class="tres"><p>Ожидаемый результат</p><div class="tern">Самый лёгкий и качественный путь к <b>30–50 тысяч ₽ в день</b> на арбитраже без карт или через ИП в 2026–2027 году</div></div>
 </div>
 <div class="tfoot">
 <div class="price"><s>74 990 ₽</s><span aria-hidden="true">»</span><b>49 990 ₽</b></div>
