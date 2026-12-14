@@ -864,7 +864,8 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 #tarify .tscroll{position:relative;overflow-x:auto;overflow-y:hidden;margin:0 calc(50% - 50vw);padding:34px 0 18px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 #tarify .tscroll::-webkit-scrollbar{display:none}
 #tarify .tgrid{display:flex;gap:18px;width:max-content;grid-template-columns:none;padding:0 calc(50vw - var(--cw)/2);align-items:stretch}
-#tarify .tcard{flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;border:0;border-radius:28px;overflow:hidden;cursor:default;transform:scale(calc(1 - var(--d,0)*.1));transform-origin:var(--o,50%) 50%;will-change:transform}
+#tarify .tcard{flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;border:0;border-radius:28px;overflow:hidden;cursor:default;position:relative;z-index:1;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+#tarify .tcard.cur{z-index:3}
 #tarify .tcard.side{cursor:pointer}
 #tarify .tcard.side *{pointer-events:none}
 #tarify .tvis{height:200px;overflow:hidden}
@@ -912,7 +913,7 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 .tdots button.on{width:26px;background:#FF7A1A}
 .tdots button:focus-visible{outline:2px solid #FF7A1A;outline-offset:3px}
 .thint{margin:0;font:500 12px/1.3 Manrope,sans-serif;color:#9A9AA0}
-@media (max-width:640px){#tarify{--cw:min(330px,76vw)}#tarify .tgrid{gap:12px}#tarify .tvis{height:170px}#tarify .tbody{padding:22px 20px 0}#tarify .tfoot{padding:20px}}
+@media (max-width:640px){#tarify{--cw:min(330px,72vw)}#tarify .tgrid{gap:12px}#tarify .tvis{height:170px}#tarify .tbody{padding:22px 20px 0}#tarify .tfoot{padding:20px}}
 #tarify .tscroll.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
 @media (prefers-reduced-motion:reduce){#tarify .tcard{transform:none}}
 </style>
@@ -1389,6 +1390,6 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 </div>
 </footer>
 </div>
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
 </body>
 </html>

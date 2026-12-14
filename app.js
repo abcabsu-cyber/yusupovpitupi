@@ -211,32 +211,43 @@
   document.querySelectorAll('.lead-form').forEach(initForm);
 
   // ---------- Тарифы: карусель с соседями по краям ----------
+  // Соседи уменьшаются и уходят «за» центральную карточку. Трансформ ставится прямо в style
+  // на каждом событии прокрутки (без CSS-переменных — они пересчитывали стили всей карточки и тормозили).
   (function () {
     var sc = document.querySelector('#tarify .tscroll');
     if (!sc) return;
     var cards = [].slice.call(sc.querySelectorAll('.tcard'));
     var dots = [].slice.call(document.querySelectorAll('#tarify .tdots button'));
-    var cur = -1, raf = 0, drag = null;
-    function center(k) { return k.offsetLeft + k.offsetWidth / 2; }
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var DEPTH = 0.17;            // насколько уменьшается соседняя карточка
+    var cur = -1, drag = null, centers = [], step = 1, shift = 0, half = 0;
+    function measure() {
+      centers = cards.map(function (k) { return k.offsetLeft + k.offsetWidth / 2; });
+      var w = cards[0].offsetWidth;
+      step = cards.length > 1 ? centers[1] - centers[0] : w;
+      // сдвиг к центру: внутренний край соседа прячется под центральную карточку на ~14px
+      shift = step - w / 2 - (1 - DEPTH) * w / 2 + 14;
+      half = sc.clientWidth / 2;
+    }
     function upd() {
-      raf = 0;
-      var c = sc.scrollLeft + sc.clientWidth / 2, best = 0, bd = Infinity;
-      cards.forEach(function (k, i) {
-        var dist = Math.abs(center(k) - c);
-        k.style.setProperty('--d', Math.min(1, dist / (k.offsetWidth + 18)).toFixed(3));
-        k.style.setProperty('--o', center(k) < c ? '100%' : '0%');
-        if (dist < bd) { bd = dist; best = i; }
-      });
+      var c = sc.scrollLeft + half, best = 0, bd = Infinity;
+      for (var i = 0; i < cards.length; i++) {
+        var d = (centers[i] - c) / step, a = Math.min(1, Math.abs(d));
+        if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
+        if (still) continue;
+        var tx = (d < 0 ? 1 : -1) * a * shift, s = 1 - a * DEPTH;
+        cards[i].style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0) scale(' + s.toFixed(4) + ')';
+      }
       if (best === cur) return;
       cur = best;
       dots.forEach(function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
-      cards.forEach(function (k, i) { k.classList.toggle('side', i !== cur); });
+      cards.forEach(function (k, i) { k.classList.toggle('side', i !== cur); k.classList.toggle('cur', i === cur); });
     }
     function go(i, smooth) {
-      var k = cards[i]; if (!k) return;
-      sc.scrollTo({ left: center(k) - sc.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
+      if (!cards[i]) return;
+      sc.scrollTo({ left: centers[i] - half, behavior: smooth ? 'smooth' : 'auto' });
     }
-    sc.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    sc.addEventListener('scroll', upd, { passive: true });
     dots.forEach(function (b, i) { b.addEventListener('click', function () { go(i, true); }); });
     cards.forEach(function (k, i) {
       k.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i, true); } }, true);
@@ -262,8 +273,9 @@
     });
     var lastW = window.innerWidth;
     // Safari прячет адресную строку при прокрутке — это тоже resize; выравниваем только при смене ширины
-    window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; go(cur < 0 ? 1 : cur, false); upd(); });
-    go(1, false); upd();
+    window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; measure(); go(cur < 0 ? 1 : cur, false); upd(); });
+    measure(); go(1, false); upd();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); upd(); });
   })();
 
   // ---------- Программа: карточки одной высоты, короткие чуть крупнее шрифтом ----------
