@@ -210,9 +210,9 @@
   }
   document.querySelectorAll('.lead-form').forEach(initForm);
 
-  // ---------- Тарифы: веер ----------
+  // ---------- Тарифы: карусель в ряд ----------
   // Листание — родная прокрутка браузера со snap (на iPhone её физика и частота кадров — системные).
-  // Наклон соседей задаёт CSS (@keyframes tfan + animation-timeline:view). Здесь только точки, клики,
+  // Лёгкое уменьшение соседей задаёт CSS (@keyframes tfan + animation-timeline:view). Здесь только точки, клики,
   // мышь на компьютере и запасной вариант для браузеров без scroll-driven animations.
   (function () {
     var sc = document.querySelector('#tarify .tscroll');
@@ -222,21 +222,18 @@
     var n = cards.length, cur = -1, raf = 0, drag = null, dragged = false, touched = false;
     var native = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var step = 1, pos = [], R = 7, Y = 34;
+    var step = 1, pos = [];
     function measure() {
       pos = cards.map(function (k) { return k.offsetLeft + k.offsetWidth / 2 - sc.clientWidth / 2; });
       step = n > 1 ? (pos[1] - pos[0]) || 1 : 1;
-      var wide = sc.clientWidth > 900; R = wide ? 5 : 7; Y = wide ? 26 : 34;
     }
     function upd() {
       raf = 0;
       var x = sc.scrollLeft, c = Math.max(0, Math.min(n - 1, Math.round((x - pos[0]) / step)));
       if (!native && !still) {           // запасной вариант: те же наклоны из JS
         for (var i = 0; i < n; i++) {
-          var o = (pos[i] - x) / step, a = Math.min(1, Math.abs(o)), sg = o < 0 ? -1 : 1, k = cards[i].style;
-          k.transform = 'translate3d(0,' + (Y * a).toFixed(1) + 'px,0) rotate(' + (sg * R * a).toFixed(2) + 'deg) scale(' + (1 - 0.1 * a).toFixed(4) + ')';
-          k.zIndex = String(10 - Math.round(Math.min(2, Math.abs(o)) * 5));
-          k.opacity = Math.abs(o) > 1.2 ? String(Math.max(0, (2 - Math.abs(o)) / 0.8)) : '1';
+          var a = Math.min(1, Math.abs((pos[i] - x) / step));
+          cards[i].style.transform = 'scale(' + (1 - 0.05 * a).toFixed(4) + ')';
         }
       }
       if (c === cur) return;
@@ -268,6 +265,17 @@
       dragged = true; setTimeout(function () { dragged = false; }, 300);
     });
     sc.addEventListener('click', function (ev) { if (dragged) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+    // один свайп — ровно один тариф: если сильный взмах пролетел дальше соседнего, возвращаем на соседний
+    var from = null, endT = 0;
+    sc.addEventListener('touchstart', function () { from = cur; }, { passive: true });
+    function settled() {
+      if (from === null) return;
+      var c = Math.round((sc.scrollLeft - pos[0]) / step), lim = Math.max(from - 1, Math.min(from + 1, c));
+      from = null;
+      if (c !== lim) go(lim, true);
+    }
+    sc.addEventListener('touchend', function () { clearTimeout(endT); endT = setTimeout(function () { if (!('onscrollend' in window)) settled(); }, 700); }, { passive: true });
+    sc.addEventListener('scrollend', settled);
     ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) { sc.addEventListener(ev, function () { touched = true; }, { passive: true }); });
     var lastW = window.innerWidth;
     window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; var c = cur; measure(); go(c < 0 ? 1 : c, false); upd(); });

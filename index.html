@@ -861,13 +861,12 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <style id="tarify-css">
 #tarify{--cw:min(392px,76vw)}
 #tarify .tlead{max-width:520px;margin-left:auto;margin-right:auto;font-size:14px;line-height:1.5;color:#8A8A90}
-#tarify{--step:calc(var(--cw)*.46);--R:7deg;--Y:34px}
-@media (min-width:901px){#tarify{--step:calc(var(--cw)*.8);--R:5deg;--Y:26px}}
-#tarify .tscroll{position:relative;overflow-x:auto;overflow-y:hidden;margin:0 calc(50% - 50vw) -70px;padding:30px 0 92px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;-webkit-tap-highlight-color:transparent}
+#tarify{--gap:14px}
+@media (min-width:901px){#tarify{--gap:28px}}
+#tarify .tscroll{position:relative;overflow-x:auto;overflow-y:hidden;margin:0 calc(50% - 50vw);padding:24px 0 22px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;-webkit-tap-highlight-color:transparent}
 #tarify .tscroll::-webkit-scrollbar{display:none}
-#tarify .tgrid{display:flex;grid-template-columns:none;align-items:flex-start;gap:0;width:max-content;padding:0 calc(50vw - var(--cw)/2)}
-#tarify .tcard{flex:0 0 var(--cw);margin-left:calc(var(--step) - var(--cw));scroll-snap-align:center;scroll-snap-stop:always;width:var(--cw);border:0;border-radius:28px;overflow:hidden;cursor:default;position:relative;transform-origin:50% 100%;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;contain:layout paint;-webkit-user-select:text;user-select:text}
-#tarify .tcard:first-child{margin-left:0}
+#tarify .tgrid{display:flex;grid-template-columns:none;align-items:flex-start;gap:var(--gap)!important;width:max-content;padding:0 calc(50vw - var(--cw)/2)}
+#tarify .tcard{flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;width:var(--cw);border:0;border-radius:28px;overflow:hidden;cursor:default;position:relative;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;contain:layout paint;-webkit-user-select:text;user-select:text}
 #tarify .tcard.side{-webkit-user-select:none;user-select:none}
 
 #tarify .tcard.side{cursor:pointer}
@@ -917,12 +916,12 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 .tdots button.on{width:26px;background:#FF7A1A}
 .tdots button:focus-visible{outline:2px solid #FF7A1A;outline-offset:3px}
 .thint{margin:0;font:500 12px/1.3 Manrope,sans-serif;color:#9A9AA0}
-@media (max-width:640px){#tarify{--cw:min(330px,72vw)}#tarify .tgrid{gap:12px}#tarify .tvis{height:170px}#tarify .tbody{padding:22px 20px 0}#tarify .tfoot{padding:20px}}
+@media (max-width:640px){#tarify{--cw:min(340px,74vw);--gap:12px}#tarify .tgrid{gap:12px}#tarify .tvis{height:170px}#tarify .tbody{padding:22px 20px 0}#tarify .tfoot{padding:20px}}
 #tarify .tscroll.drag{cursor:grabbing;scroll-snap-type:none;-webkit-user-select:none;user-select:none}
-/* Веер: карточки стоят в ряд с нахлёстом (шаг --step), листает родная прокрутка браузера со snap.
-   Наклон/уменьшение соседей считает сам браузер от положения прокрутки (scroll-driven animation) — без JS на кадр. */
-@keyframes tfan{0%{transform:translateY(var(--Y)) rotate(var(--R)) scale(.9);opacity:0;z-index:0}16%{opacity:1}25%{transform:translateY(var(--Y)) rotate(var(--R)) scale(.9);opacity:1;z-index:5}50%{transform:translateY(0) rotate(0deg) scale(1);opacity:1;z-index:10}75%{transform:translateY(var(--Y)) rotate(calc(var(--R)*-1)) scale(.9);opacity:1;z-index:5}84%{opacity:1}100%{transform:translateY(var(--Y)) rotate(calc(var(--R)*-1)) scale(.9);opacity:0;z-index:0}}
-@supports (animation-timeline:view()){#tarify .tcard{animation:tfan linear both;animation-timeline:view(inline);animation-range:cover calc(50% - var(--step)*2) cover calc(50% + var(--step)*2)}}
+/* Ряд: карточки в ряд с промежутком --gap, листает родная прокрутка браузера со snap.
+   Лёгкое уменьшение соседей считает сам браузер от положения прокрутки (scroll-driven animation) — без JS на кадр. */
+@keyframes tfan{0%{transform:scale(.95)}50%{transform:scale(1)}100%{transform:scale(.95)}}
+@supports (animation-timeline:view()){#tarify .tcard{animation:tfan linear both;animation-timeline:view(inline);animation-range:cover calc(50% - var(--cw) - var(--gap)) cover calc(50% + var(--cw) + var(--gap))}}
 @media (prefers-reduced-motion:reduce){#tarify .tcard{animation:none!important}}
 #tarify .tscroll.drag .tcard *{pointer-events:none}
 @media (prefers-reduced-motion:reduce){#tarify .tcard{transform:none}}
@@ -1400,6 +1399,6 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 </div>
 </footer>
 </div>
-<script src="app.js?v=14" defer></script>
+<script src="app.js?v=15" defer></script>
 </body>
 </html>
