@@ -268,6 +268,15 @@ html{scroll-behavior:smooth}
 .ftr-docs a{display:block;padding:6px 0;color:#C9C9CE;text-decoration:none}
 .ftr-docs a:hover{color:#FF9A4D}
 .ftr-risk{margin:40px 0 0;font-size:13px;color:#77777E}
+.ab-sub{margin:10px 0 0;font:600 16px/1.45 Manrope,sans-serif;color:#E0600A}
+.ab-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ab-stats>div{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid rgba(20,18,16,.08);box-shadow:0 10px 30px rgba(20,18,16,.05)}
+.ab-stats b{font:800 clamp(19px,2.2vw,26px)/1.1 Manrope,sans-serif;letter-spacing:-.02em;color:#141210}
+.ab-stats span{font:500 13.5px/1.35 Manrope,sans-serif;color:#6C6663}
+.ab-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.ab-list li{position:relative;padding-left:30px;font:600 15.5px/1.45 Manrope,sans-serif;color:#141210}
+.ab-list li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#FF7A1A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.ab-end{margin:0;max-width:640px;font:400 16px/1.55 Manrope,sans-serif;color:#5F5F66}
 @media(max-width:760px){.ftr-g{grid-template-columns:minmax(0,1fr)}}
 
 /* modal */
@@ -1499,7 +1508,20 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <div class="wrap a-grid">
 <div class="a-photo"><div class="halo" aria-hidden="true"></div><img width="608" height="1101" src="img/a-author.webp" alt="Ибрахим Юсупов" style="position: absolute; left: 50%; top: 7%; width: 80%; transform: translateX(-50%)"></div>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<div class="sh" style="align-items: flex-start"><h2 class="h2">Ибрахим Юсупов</h2></div>
+<div class="sh" style="align-items: flex-start"><h2 class="h2">Ибрахим Юсупов</h2><p class="ab-sub">В P2P-арбитраже с&nbsp;2022 года. Руководитель собственной P2P-команды</p></div>
+<p class="lead">Пришёл в&nbsp;P2P с&nbsp;опытом в&nbsp;маркетинге, работе с&nbsp;крупными клиентами и&nbsp;обучении людей. Прошёл путь от&nbsp;ученика до&nbsp;руководителя своей команды&nbsp;— и&nbsp;до&nbsp;сих пор сам работаю на&nbsp;рынке.</p>
+<div class="ab-stats">
+<div><b>3&nbsp;000&nbsp;₽</b><span>за&nbsp;первый час торговли</span></div>
+<div><b>100&nbsp;000&nbsp;₽</b><span>за&nbsp;первые 11&nbsp;дней</span></div>
+<div><b>1,5&nbsp;месяца</b><span>до&nbsp;первых инвестиций и&nbsp;своей команды</span></div>
+<div><b>Турция и&nbsp;Грузия</b><span>лично работал с&nbsp;обменниками</span></div>
+</div>
+<ul class="ab-list">
+<li>Международный и&nbsp;внутрироссийский арбитраж</li>
+<li>Привлечение инвестиций и&nbsp;масштабирование оборотов</li>
+<li>Сборка и&nbsp;управление P2P-командой</li>
+</ul>
+<p class="ab-end">Сегодня передаю этот опыт ученикам: как системно освоить P2P, не&nbsp;повторять типичных ошибок и&nbsp;самому находить возможности для&nbsp;заработка.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://t.me/ibnyusupow_p2p" class="ghost lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"></path><path d="m9 13 8-6"></path></svg>Telegram-канал</a></div>
 </div>
 </div>
