@@ -211,97 +211,118 @@
   document.querySelectorAll('.lead-form').forEach(initForm);
 
   // ---------- Тарифы: веер с листанием свайпом ----------
-  // Карточки лежат друг на друге (grid 1/1). Положение p — дробный номер тарифа в центре.
-  // Центральная стоит прямо, соседи наклонены наружу, ниже и меньше — выглядывают из-за неё.
-  // Свайп ведёт карточки за пальцем; отпустил — пружина сама доводит нужную в центр.
+  // Карточки лежат друг на друге (grid 1/1). p — дробный номер тарифа в центре.
+  // Пока палец на экране — карточки идут за ним (transform прямо в touchmove).
+  // Доводка в центр — CSS-переход (.settle): его считает видеочип на частоте экрана (до 120 Гц),
+  // поэтому он не подтормаживает, даже если браузер занят. Классы карточек меняются только в покое.
   (function () {
     var sc = document.querySelector('#tarify .tscroll');
     if (!sc) return;
     var cards = [].slice.call(sc.querySelectorAll('.tcard'));
     var dots = [].slice.call(document.querySelectorAll('#tarify .tdots button'));
     var n = cards.length, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var p = 1, v = 0, target = 1, cur = -1, raf = 0, last = 0, G = {};
+    var DUR = 520, p = 1, cur = -1, dot = -1, G = {}, anim = null, endT = 0;
     function geo() {
-      var w = cards[0].offsetWidth, vw = sc.clientWidth, wide = vw > 900;
-      G = { w: w, X: wide ? w * 0.8 : w * 0.46, R: wide ? 5 : 7, Y: wide ? 26 : 34, S: wide ? 0.1 : 0.1, unit: wide ? w * 0.8 : w * 0.62 };
+      var w = cards[0].offsetWidth, wide = sc.clientWidth > 900;
+      G = { X: wide ? w * 0.8 : w * 0.46, R: wide ? 5 : 7, Y: wide ? 26 : 34, S: 0.1, unit: wide ? w * 0.8 : w * 0.62 };
     }
     function render() {
       for (var i = 0; i < n; i++) {
-        var o = i - p, a = Math.abs(o), sg = o < 0 ? -1 : 1, m = Math.min(a, 1.5), m1 = Math.min(a, 1);
-        var k = cards[i].style;
-        k.transform = 'translate3d(' + (sg * G.X * m).toFixed(1) + 'px,' + (G.Y * m1).toFixed(1) + 'px,0) rotate(' + (sg * G.R * m).toFixed(2) + 'deg) scale(' + (1 - G.S * m1).toFixed(4) + ')';
+        var o = i - p, a = Math.abs(o), sg = o < 0 ? -1 : 1, m = Math.min(a, 1.5), m1 = Math.min(a, 1), k = cards[i].style;
+        k.transform = 'translate3d(' + (sg * G.X * m).toFixed(2) + 'px,' + (G.Y * m1).toFixed(2) + 'px,0) rotate(' + (sg * G.R * m).toFixed(3) + 'deg) scale(' + (1 - G.S * m1).toFixed(4) + ')';
         k.zIndex = String(20 - Math.round(a * 4));
-        k.opacity = a > 1.5 ? String(Math.max(0, 1 - (a - 1.5) * 4)) : '';
-        k.visibility = a > 1.75 ? 'hidden' : '';
+        k.opacity = a > 1.5 ? String(Math.max(0, 1 - (a - 1.5) * 4)) : '1';
       }
       var c = Math.max(0, Math.min(n - 1, Math.round(p)));
-      if (c !== cur) {
-        cur = c;
-        dots.forEach(function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
-        cards.forEach(function (el, i) { el.classList.toggle('side', i !== cur); el.setAttribute('aria-hidden', i !== cur ? 'true' : 'false'); });
-      }
+      if (c !== dot) { dot = c; dots.forEach(function (b, i) { b.classList.toggle('on', i === c); b.setAttribute('aria-selected', i === c ? 'true' : 'false'); }); }
     }
-    // пружина: плавно, без рывка, с сохранением скорости пальца
-    function tick(t) {
-      var dt = (t - last) / 1000; last = t; if (!(dt > 0.001)) dt = 0.008; if (dt > 0.032) dt = 0.032;
-      var K = 210, C = 2 * Math.sqrt(K) * 0.92;
-      v += (-K * (p - target) - C * v) * dt; p += v * dt;
-      if (Math.abs(p - target) < 0.0008 && Math.abs(v) < 0.002) { p = target; v = 0; raf = 0; render(); return; }
-      render(); raf = requestAnimationFrame(tick);
+    function mark() { // классы карточек — только когда всё стоит (смена класса пересчитывает стили всей карточки)
+      cur = Math.round(p);
+      cards.forEach(function (el, i) { el.classList.toggle('side', i !== cur); el.setAttribute('aria-hidden', i !== cur ? 'true' : 'false'); el.style.visibility = Math.abs(i - p) > 1.6 ? 'hidden' : ''; });
+    }
+    // кривая перехода cubic-bezier(.22,.9,.28,1) — чтобы знать, где карточки, если палец поймал их на ходу
+    function bez(x) {
+      var x1 = .22, y1 = .9, x2 = .28, y2 = 1, t = x;
+      for (var i = 0; i < 8; i++) {
+        var cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t - x;
+        var dx = 3 * x1 * (1 - t) * (1 - t) + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t;
+        if (Math.abs(cx) < 1e-4 || !dx) break; t -= cx / dx; t = Math.max(0, Math.min(1, t));
+      }
+      return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
+    }
+    function nowP() {
+      if (!anim) return p;
+      var k = Math.min(1, (performance.now() - anim.t) / DUR);
+      return anim.from + (anim.to - anim.from) * bez(k);
     }
     function go(i) {
-      target = Math.max(0, Math.min(n - 1, i));
-      if (still) { p = target; v = 0; render(); return; }
-      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+      i = Math.max(0, Math.min(n - 1, i));
+      cards.forEach(function (el) { el.style.visibility = ''; });
+      var from = nowP();
+      if (still || Math.abs(from - i) < 0.001) { sc.classList.remove('settle', 'moving'); p = i; anim = null; render(); mark(); return; }
+      sc.classList.add('settle', 'moving');
+      void sc.offsetWidth;
+      anim = { from: from, to: i, t: performance.now() };
+      p = i; render();
+      clearTimeout(endT);
+      endT = setTimeout(function () { anim = null; sc.classList.remove('settle', 'moving'); mark(); }, DUR + 40);
     }
-    // свайп / перетаскивание
-    var d = null;
-    sc.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      d = { id: e.pointerId, x: e.clientX, y: e.clientY, p0: p, on: false, hist: [[e.timeStamp, e.clientX]] };
-    });
-    sc.addEventListener('pointermove', function (e) {
-      if (!d || e.pointerId !== d.id) return;
-      var dx = e.clientX - d.x, dy = e.clientY - d.y;
+    function grab() { // палец поймал карточки во время доводки — останавливаем их там, где они сейчас
+      if (anim) { p = nowP(); anim = null; clearTimeout(endT); }
+      sc.classList.remove('settle'); sc.classList.add('moving');
+      cards.forEach(function (el) { el.style.visibility = ''; });
+      render();
+    }
+    // общий обработчик жеста: start → move → end
+    var d = null, dragged = false;
+    function start(x, y) { d = { x: x, y: y, on: false, p0: p, hist: [] }; }
+    function move(x, y, t) {  // вернёт true, если это горизонтальный свайп и прокрутку страницы надо запретить
+      if (!d) return false;
+      var dx = x - d.x, dy = y - d.y;
       if (!d.on) {
-        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { d = null; return; }   // это прокрутка страницы
-        if (Math.abs(dx) < 8) return;
-        d.on = true; d.x = e.clientX; dx = 0; d.p0 = p;
-        if (raf) { cancelAnimationFrame(raf); raf = 0; } v = 0;
-        try { sc.setPointerCapture(e.pointerId); } catch (_) {}
-        sc.classList.add('drag');
+        if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return false;
+        if (Math.abs(dy) > Math.abs(dx)) { d = null; return false; }   // вертикально — это прокрутка страницы
+        d.on = true; d.x = x; dx = 0; grab(); d.p0 = p; sc.classList.add('drag');
       }
       var q = d.p0 - dx / G.unit;
-      if (q < 0) q = q / (1 - q * 2.5);                       // резинка на краях
+      if (q < 0) q = q / (1 - q * 2.5);                                  // резинка на краях
       if (q > n - 1) q = (n - 1) + (q - n + 1) / (1 + (q - n + 1) * 2.5);
       p = q; render();
-      d.hist.push([e.timeStamp, e.clientX]); if (d.hist.length > 6) d.hist.shift();
-    });
-    function end(e) {
-      if (!d || e.pointerId !== d.id) return;
-      var was = d.on, h = d.hist, base = Math.round(d.p0); d = null;
-      if (!was) return;
-      sc.classList.remove('drag');
-      var a = h[0], b = h[h.length - 1], vel = (b[1] - a[1]) / Math.max(16, b[0] - a[0]); // px/мс
-      var moved = (p - base);
-      var to = base;
-      if (moved > 0.12 || vel < -0.25) to = base + 1;        // чуть-чуть потянул — дальше доведёт сам
-      else if (moved < -0.12 || vel > 0.25) to = base - 1;
-      v = -vel * 1000 / G.unit * 0.6;                         // скорость пальца переходит в пружину
-      go(to);
-      dragged = true; setTimeout(function () { dragged = false; }, 400);
+      d.hist.push([t, x]); if (d.hist.length > 5) d.hist.shift();
+      return true;
     }
-    var dragged = false;
+    function end() {
+      if (!d) return;
+      var was = d.on, h = d.hist, base = Math.round(d.p0); d = null;
+      sc.classList.remove('drag');
+      if (!was) return;
+      var vel = h.length > 1 ? (h[h.length - 1][1] - h[0][1]) / Math.max(16, h[h.length - 1][0] - h[0][0]) : 0;
+      var to = Math.round(p);
+      if (p - base > 0.1 || vel < -0.2) to = base + 1;                   // чуть потянул или смахнул — доводим следующий
+      else if (p - base < -0.1 || vel > 0.2) to = base - 1;
+      dragged = true; setTimeout(function () { dragged = false; }, 350);
+      go(to);
+    }
+    // телефон: touch-события, чтобы на горизонтальном свайпе запретить прокрутку страницы
+    sc.addEventListener('touchstart', function (e) { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY); else d = null; }, { passive: true });
+    sc.addEventListener('touchmove', function (e) {
+      if (!d || e.touches.length !== 1) return;
+      if (move(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp) && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    sc.addEventListener('touchend', end);
+    sc.addEventListener('touchcancel', end);
+    // компьютер: мышь
+    sc.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { start(e.clientX, e.clientY); } });
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && d) move(e.clientX, e.clientY, e.timeStamp); });
+    window.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') end(); });
     sc.addEventListener('click', function (ev) { if (dragged) { ev.stopPropagation(); ev.preventDefault(); } }, true);
-    sc.addEventListener('pointerup', end);
-    sc.addEventListener('pointercancel', end);
     dots.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
     cards.forEach(function (k, i) {
       k.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i); } }, true);
     });
     var lastW = window.innerWidth;
     window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; geo(); render(); });
-    geo(); render();
+    geo(); render(); mark();
   })();
 
   // ---------- Программа: карточки одной высоты, короткие чуть крупнее шрифтом ----------
