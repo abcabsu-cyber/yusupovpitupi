@@ -260,6 +260,15 @@ html{scroll-behavior:smooth}
 
 .ftr{padding:40px 0;background:#0C0C0D;border-top:1px solid rgba(255,255,255,.06);font:400 14px/1.7 Manrope,sans-serif;color:#77777E}
 .ftr a{color:#A1A1A8}
+.ftr{padding:64px 0 48px}
+.ftr-h{margin:0 0 36px;font:800 clamp(30px,6vw,52px)/1.1 Manrope,sans-serif;letter-spacing:-.02em;color:#fff}
+.ftr-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 48px;font:400 16px/1.5 Manrope,sans-serif}
+.ftr-req{color:#C9C9CE;line-height:2}
+.ftr-docs{display:flex;flex-direction:column}
+.ftr-docs a{display:block;padding:6px 0;color:#C9C9CE;text-decoration:none}
+.ftr-docs a:hover{color:#FF9A4D}
+.ftr-risk{margin:40px 0 0;font-size:13px;color:#77777E}
+@media(max-width:760px){.ftr-g{grid-template-columns:minmax(0,1fr)}}
 
 /* modal */
 .overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:32px 14px}
@@ -1068,7 +1077,7 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <div class="fl"><span class="lb">Насколько ты готов к покупке курса прямо сейчас?</span>
 <div style="display: flex; align-items: center; gap: 14px"><span style="font: 400 13px Manrope, sans-serif; color: #6C6663">0</span><input type="range" name="readiness" min="0" max="10" value="5" style="flex: 1; accent-color: #FF7A1A" aria-label="Готовность от 0 до 10"><span style="font: 400 13px Manrope, sans-serif; color: #6C6663">10</span><output class="rdo" style="min-width: 44px; padding: 5px 0; text-align: center; border-radius: 8px; border: 1px solid #FF7A1A; font: 800 15px Manrope, sans-serif; color: #E0600A">5</output></div></div>
 <div class="hp" aria-hidden="true"><label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="fl"><label style="display: flex; gap: 10px; align-items: flex-start; font: 400 13.5px/1.45 Manrope, sans-serif; color: #4D4744"><input type="checkbox" name="agree" style="margin-top: 2px"><span>Согласен(на) на обработку персональных данных</span></label><span class="er">Нужно согласие</span></div>
+<div class="fl"><label style="display: flex; gap: 10px; align-items: flex-start; font: 400 13.5px/1.45 Manrope, sans-serif; color: #4D4744"><input type="checkbox" name="agree" style="margin-top: 2px"><span>Даю <a href="soglasie-pd.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">политикой</a> и <a href="oferta.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">офертой</a></span></label><span class="er">Нужно согласие</span></div>
 <button type="submit" class="sub">Отправить заявку</button>
 <p class="snd-err" role="alert" hidden></p>
 </form>
@@ -1504,9 +1513,21 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 </section>
 
 <footer class="ftr">
-<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px">
-<div>Ибрахим Юсупов · Программа обучения P2P<br>Реквизиты ИП: ФИО, ИНН, ОГРНИП<br>Работа с криптовалютой связана с рисками. Доходность в программе — примеры, а не гарантия результата.</div>
-<div style="display: flex; gap: 24px; flex-wrap: wrap"><a href="#top">Оферта</a><a href="#top">Политика конфиденциальности</a></div>
+<div class="wrap">
+<h2 class="ftr-h">P2P — Ибрахим Юсупов</h2>
+<div class="ftr-g">
+<div class="ftr-req">Индивидуальный предприниматель<br>ИП Юсупов Мансур Русланович<br>ИНН 660311556388<br>ОГРНИП 323665800259946</div>
+<nav class="ftr-docs" aria-label="Документы">
+<a href="oferta.html">Оферта ИП Юсупов М. Р. от 15.11.2026</a>
+<a href="prilozhenie1.html">Приложение №1 — Программа, тарифы и условия оплаты</a>
+<a href="politika.html">Политика обработки персональных данных</a>
+<a href="soglasie-pd.html">Согласие на обработку персональных данных</a>
+<a href="soglasie-reklama.html">Согласие на рекламную рассылку</a>
+<a href="soglasie-rassylka.html">Согласие на информационную рассылку</a>
+<a href="soglasie-cookie.html">Согласие на обработку файлов cookies</a>
+</nav>
+</div>
+<p class="ftr-risk">Работа с криптовалютой связана с рисками. Доходность в программе — примеры, а не гарантия результата.</p>
 </div>
 </footer>
 </div>
