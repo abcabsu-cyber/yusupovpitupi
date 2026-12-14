@@ -954,6 +954,10 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 .vip .tv-bg{background:radial-gradient(closest-side at 50% 85%,rgba(124,139,255,.75),rgba(91,108,255,.18) 70%,transparent),linear-gradient(180deg,#1A1C3F,#121330)}
 .tv-ph{position:absolute;left:50%;top:6%;z-index:2;width:56%;height:auto;transform:translateX(-50%);filter:drop-shadow(0 20px 30px rgba(0,0,0,.55))}
 .vip .tv-a{top:18%}
+.tv-flag,.tv-globe{aspect-ratio:1;overflow:visible}
+.tv-flag{width:44%;left:26%;top:9%;filter:drop-shadow(0 16px 20px rgba(120,60,20,.28))}
+.tv-globe{width:46%;left:27%;top:7%;filter:drop-shadow(0 18px 24px rgba(120,40,0,.35))}
+
 .vip .ttag{color:#fff;background:rgba(80,94,235,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .vip .tq::before{color:#9AA6FF}
 .vip .tl li::before{background:rgba(124,139,255,.2)}
@@ -1371,7 +1375,17 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 <div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Выбери свой формат</h2><p class="lead tlead">Цены по предзаписи действуют до 25 декабря. После окончания предзаписи стоимость всех тарифов вырастет.</p></div>
 <div class="tscroll"><div class="tgrid">
 <div class="tcard std" data-i="0">
-<div class="tvis"><div class="tv-bg" aria-hidden="true"></div><img width="301" height="337" src="img/f-unlock.webp" alt="" aria-hidden="true" class="bo tv-b" style="--r:-12deg"><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="bo tv-m"><img width="320" height="278" src="img/f-card-coin.webp" alt="" aria-hidden="true" class="bo tv-a" style="--r:10deg"><span class="ttag">Старт в P2P</span></div>
+<div class="tvis"><div class="tv-bg" aria-hidden="true"></div><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="bo tv-b" style="--r:-12deg"><svg class="bo tv-m tv-flag" viewBox="0 0 200 200" aria-hidden="true"><defs>
+<linearGradient id="fgP" x1="0" x2="1"><stop offset="0" stop-color="#5A4A40"/><stop offset=".45" stop-color="#B9A79A"/><stop offset="1" stop-color="#3B302A"/></linearGradient>
+<linearGradient id="fgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC08E"/><stop offset=".45" stop-color="#FF7A1A"/><stop offset="1" stop-color="#D24F04"/></linearGradient>
+<linearGradient id="fgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="fgB" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#FFE1C6"/><stop offset=".4" stop-color="#FFA35E"/><stop offset="1" stop-color="#B84A05"/></radialGradient></defs>
+<ellipse cx="62" cy="186" rx="34" ry="7" fill="#7A4A2A" opacity=".18"/>
+<rect x="55" y="28" width="13" height="160" rx="6.5" fill="url(#fgP)"/>
+<path fill="url(#fgC)" d="M68 40c26-12 48 10 74 0s34-6 40-2v66c-8-4-18-6-40 2s-48-14-74 0z"><animate attributeName="d" dur="3.2s" repeatCount="indefinite" values="M68 40c26-12 48 10 74 0s34-6 40-2v66c-8-4-18-6-40 2s-48-14-74 0z;M68 40c26 8 48-12 74-2s34 2 40-4v66c-8 6-18 4-40-2s-48 6-74 2z;M68 40c26-12 48 10 74 0s34-6 40-2v66c-8-4-18-6-40 2s-48-14-74 0z"/></path>
+<path fill="url(#fgS)" d="M68 40c26-12 48 10 74 0s34-6 40-2v30c-8-4-18-6-40 2s-48-14-74 0z"><animate attributeName="d" dur="3.2s" repeatCount="indefinite" values="M68 40c26-12 48 10 74 0s34-6 40-2v30c-8-4-18-6-40 2s-48-14-74 0z;M68 40c26 8 48-12 74-2s34 2 40-4v30c-8 6-18 4-40-2s-48 6-74 2z;M68 40c26-12 48 10 74 0s34-6 40-2v30c-8-4-18-6-40 2s-48-14-74 0z"/></path>
+<text x="122" y="82" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="19" letter-spacing="1.5" fill="#fff" opacity=".95">START</text>
+<circle cx="61.5" cy="26" r="12" fill="url(#fgB)"/></svg><img width="320" height="278" src="img/f-card-coin.webp" alt="" aria-hidden="true" class="bo tv-a" style="--r:10deg"><span class="ttag">Старт в P2P</span></div>
 <div class="tbody">
 <div><h3 class="tname">Тариф — Стандарт</h3><p class="p tdesc">Всё, чтобы с нуля разобраться в P2P, выйти на биржи и начать зарабатывать — с картами и без них.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>01 Биржи: подбор, регистрация, верификация</li><li>02 База P2P: механика от А до Я</li><li>03 Классический P2P: карты без блокировок</li><li>04 Связки без карт: 5 связок 3–7%</li></ul></div>
@@ -1385,7 +1399,18 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 </div>
 </div>
 <div class="tcard pop" data-i="1">
-<div class="tvis"><div class="tv-bg" aria-hidden="true"></div><img width="309" height="310" src="img/f-chart-up.webp" alt="" aria-hidden="true" class="bo tv-b" style="--r:-8deg"><img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="bo tv-m"><img width="303" height="302" src="img/f-percent.webp" alt="" aria-hidden="true" class="bo tv-a" style="--r:12deg"><span class="ttag">Популярный выбор</span></div>
+<div class="tvis"><div class="tv-bg" aria-hidden="true"></div><img width="309" height="310" src="img/f-chart-up.webp" alt="" aria-hidden="true" class="bo tv-b" style="--r:-8deg"><svg class="bo tv-m tv-globe" viewBox="0 0 200 200" aria-hidden="true"><defs>
+<radialGradient id="glS" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#FFE6D2" stop-opacity=".55"/><stop offset="1" stop-color="#FFB27A" stop-opacity=".35"/></radialGradient>
+<clipPath id="glC"><circle cx="100" cy="100" r="66"/></clipPath></defs>
+<ellipse cx="100" cy="186" rx="52" ry="8" fill="#7A2E00" opacity=".25"/>
+<circle cx="100" cy="100" r="66" fill="url(#glS)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+<g clip-path="url(#glC)" fill="none" stroke="#D95606" stroke-opacity=".55" stroke-width="2.4">
+<path d="M34 100h132M42 66h116M42 134h116"/><ellipse cx="100" cy="100" rx="66" ry="66"/>
+<ellipse cx="100" cy="100" rx="30" ry="66"><animate attributeName="rx" dur="5s" repeatCount="indefinite" values="6;62;6" keyTimes="0;.5;1"/></ellipse>
+<ellipse cx="100" cy="100" rx="62" ry="66"><animate attributeName="rx" dur="5s" repeatCount="indefinite" values="62;6;62" keyTimes="0;.5;1"/></ellipse></g>
+<ellipse cx="100" cy="100" rx="94" ry="26" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" transform="rotate(-18 100 100)" stroke-dasharray="210 40"/>
+<g transform="rotate(-18 100 100)"><circle r="9" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite" path="M194 100a94 26 0 1 1-188 0a94 26 0 1 1 188 0"/></circle></g>
+<ellipse cx="78" cy="66" rx="20" ry="11" fill="#fff" opacity=".55" transform="rotate(-30 78 66)"/></svg><img width="303" height="302" src="img/f-percent.webp" alt="" aria-hidden="true" class="bo tv-a" style="--r:12deg"><span class="ttag">Популярный выбор</span></div>
 <div class="tbody">
 <div><h3 class="tname">Тариф — Премиум</h3><p class="p tdesc">Полная база, международные связки и практика с кураторами в общем премиум-чате.</p></div>
 <div><p class="tq">Что входит?</p><ul class="tl"><li>Всё из тарифа Стандарт</li><li>05 Международные связки: 3 связки 3–10%</li><li>Общий премиум-чат с участниками и командой</li><li>3 созвона с кураторами в прямом эфире</li></ul></div>
