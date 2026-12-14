@@ -210,72 +210,98 @@
   }
   document.querySelectorAll('.lead-form').forEach(initForm);
 
-  // ---------- Тарифы: карусель с соседями по краям ----------
-  // Соседи уменьшаются и уходят «за» центральную карточку. Трансформ ставится прямо в style
-  // на каждом событии прокрутки (без CSS-переменных — они пересчитывали стили всей карточки и тормозили).
+  // ---------- Тарифы: веер с листанием свайпом ----------
+  // Карточки лежат друг на друге (grid 1/1). Положение p — дробный номер тарифа в центре.
+  // Центральная стоит прямо, соседи наклонены наружу, ниже и меньше — выглядывают из-за неё.
+  // Свайп ведёт карточки за пальцем; отпустил — пружина сама доводит нужную в центр.
   (function () {
     var sc = document.querySelector('#tarify .tscroll');
     if (!sc) return;
     var cards = [].slice.call(sc.querySelectorAll('.tcard'));
     var dots = [].slice.call(document.querySelectorAll('#tarify .tdots button'));
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var DEPTH = 0.17;            // насколько уменьшается соседняя карточка
-    var cur = -1, drag = null, centers = [], step = 1, shift = 0, half = 0;
-    function measure() {
-      centers = cards.map(function (k) { return k.offsetLeft + k.offsetWidth / 2; });
-      var w = cards[0].offsetWidth;
-      step = cards.length > 1 ? centers[1] - centers[0] : w;
-      // сдвиг к центру: внутренний край соседа прячется под центральную карточку на ~14px
-      shift = step - w / 2 - (1 - DEPTH) * w / 2 + 14;
-      half = sc.clientWidth / 2;
+    var n = cards.length, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var p = 1, v = 0, target = 1, cur = -1, raf = 0, last = 0, G = {};
+    function geo() {
+      var w = cards[0].offsetWidth, vw = sc.clientWidth, wide = vw > 900;
+      G = { w: w, X: wide ? w * 0.8 : w * 0.46, R: wide ? 5 : 7, Y: wide ? 26 : 34, S: wide ? 0.1 : 0.1, unit: wide ? w * 0.8 : w * 0.62 };
     }
-    function upd() {
-      var c = sc.scrollLeft + half, best = 0, bd = Infinity;
-      for (var i = 0; i < cards.length; i++) {
-        var d = (centers[i] - c) / step, a = Math.min(1, Math.abs(d));
-        if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
-        if (still) continue;
-        var tx = (d < 0 ? 1 : -1) * a * shift, s = 1 - a * DEPTH;
-        cards[i].style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0) scale(' + s.toFixed(4) + ')';
+    function render() {
+      for (var i = 0; i < n; i++) {
+        var o = i - p, a = Math.abs(o), sg = o < 0 ? -1 : 1, m = Math.min(a, 1.5), m1 = Math.min(a, 1);
+        var k = cards[i].style;
+        k.transform = 'translate3d(' + (sg * G.X * m).toFixed(1) + 'px,' + (G.Y * m1).toFixed(1) + 'px,0) rotate(' + (sg * G.R * m).toFixed(2) + 'deg) scale(' + (1 - G.S * m1).toFixed(4) + ')';
+        k.zIndex = String(20 - Math.round(a * 4));
+        k.opacity = a > 1.5 ? String(Math.max(0, 1 - (a - 1.5) * 4)) : '';
+        k.visibility = a > 1.75 ? 'hidden' : '';
       }
-      if (best === cur) return;
-      cur = best;
-      dots.forEach(function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
-      cards.forEach(function (k, i) { k.classList.toggle('side', i !== cur); k.classList.toggle('cur', i === cur); });
+      var c = Math.max(0, Math.min(n - 1, Math.round(p)));
+      if (c !== cur) {
+        cur = c;
+        dots.forEach(function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+        cards.forEach(function (el, i) { el.classList.toggle('side', i !== cur); el.setAttribute('aria-hidden', i !== cur ? 'true' : 'false'); });
+      }
     }
-    function go(i, smooth) {
-      if (!cards[i]) return;
-      sc.scrollTo({ left: centers[i] - half, behavior: smooth ? 'smooth' : 'auto' });
+    // пружина: плавно, без рывка, с сохранением скорости пальца
+    function tick(t) {
+      var dt = (t - last) / 1000; last = t; if (!(dt > 0.001)) dt = 0.008; if (dt > 0.032) dt = 0.032;
+      var K = 210, C = 2 * Math.sqrt(K) * 0.92;
+      v += (-K * (p - target) - C * v) * dt; p += v * dt;
+      if (Math.abs(p - target) < 0.0008 && Math.abs(v) < 0.002) { p = target; v = 0; raf = 0; render(); return; }
+      render(); raf = requestAnimationFrame(tick);
     }
-    sc.addEventListener('scroll', upd, { passive: true });
-    dots.forEach(function (b, i) { b.addEventListener('click', function () { go(i, true); }); });
-    cards.forEach(function (k, i) {
-      k.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i, true); } }, true);
-    });
-    // перетаскивание мышью на компьютере
+    function go(i) {
+      target = Math.max(0, Math.min(n - 1, i));
+      if (still) { p = target; v = 0; render(); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+    // свайп / перетаскивание
+    var d = null;
     sc.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      drag = { x: e.clientX, l: sc.scrollLeft, moved: false };
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      d = { id: e.pointerId, x: e.clientX, y: e.clientY, p0: p, on: false, hist: [[e.timeStamp, e.clientX]] };
     });
-    window.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.x;
-      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; sc.classList.add('drag'); }
-      if (drag.moved) sc.scrollLeft = drag.l - dx;
+    sc.addEventListener('pointermove', function (e) {
+      if (!d || e.pointerId !== d.id) return;
+      var dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { d = null; return; }   // это прокрутка страницы
+        if (Math.abs(dx) < 8) return;
+        d.on = true; d.x = e.clientX; dx = 0; d.p0 = p;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; } v = 0;
+        try { sc.setPointerCapture(e.pointerId); } catch (_) {}
+        sc.classList.add('drag');
+      }
+      var q = d.p0 - dx / G.unit;
+      if (q < 0) q = q / (1 - q * 2.5);                       // резинка на краях
+      if (q > n - 1) q = (n - 1) + (q - n + 1) / (1 + (q - n + 1) * 2.5);
+      p = q; render();
+      d.hist.push([e.timeStamp, e.clientX]); if (d.hist.length > 6) d.hist.shift();
     });
-    window.addEventListener('pointerup', function () {
-      if (!drag) return;
-      var moved = drag.moved; drag = null;
-      if (!moved) return;
+    function end(e) {
+      if (!d || e.pointerId !== d.id) return;
+      var was = d.on, h = d.hist, base = Math.round(d.p0); d = null;
+      if (!was) return;
       sc.classList.remove('drag');
-      upd(); go(cur, true);
-      sc.addEventListener('click', function stop(ev) { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
+      var a = h[0], b = h[h.length - 1], vel = (b[1] - a[1]) / Math.max(16, b[0] - a[0]); // px/мс
+      var moved = (p - base);
+      var to = base;
+      if (moved > 0.12 || vel < -0.25) to = base + 1;        // чуть-чуть потянул — дальше доведёт сам
+      else if (moved < -0.12 || vel > 0.25) to = base - 1;
+      v = -vel * 1000 / G.unit * 0.6;                         // скорость пальца переходит в пружину
+      go(to);
+      dragged = true; setTimeout(function () { dragged = false; }, 400);
+    }
+    var dragged = false;
+    sc.addEventListener('click', function (ev) { if (dragged) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+    sc.addEventListener('pointerup', end);
+    sc.addEventListener('pointercancel', end);
+    dots.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
+    cards.forEach(function (k, i) {
+      k.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i); } }, true);
     });
     var lastW = window.innerWidth;
-    // Safari прячет адресную строку при прокрутке — это тоже resize; выравниваем только при смене ширины
-    window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; measure(); go(cur < 0 ? 1 : cur, false); upd(); });
-    measure(); go(1, false); upd();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); upd(); });
+    window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; geo(); render(); });
+    geo(); render();
   })();
 
   // ---------- Программа: карточки одной высоты, короткие чуть крупнее шрифтом ----------
