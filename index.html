@@ -836,6 +836,38 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 .st-n.n1{top:12%;--r:4deg}
 .st-n.n2{top:46%;right:2%;--r:-5deg;animation-delay:-3s}
 .s4 .bo{width:14cqw;right:4%;bottom:4%;--r:8deg;animation-delay:-1.5s}
+#unik{padding-bottom:0}
+.uqg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:8px 0 0}
+.uqc{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px 28px 30px;border-radius:28px;color:#fff;box-shadow:0 44px 80px -44px rgba(0,0,0,.6)}
+.uqc>*{position:relative;z-index:1}.uqc>.ben-bg{position:absolute;z-index:0}
+.u2>.ben-bg::before{left:-20%;right:auto;bottom:-40%}
+.u3>.ben-bg::before{top:-30%;bottom:auto}
+.u4>.ben-bg::before{left:-15%;right:auto;top:-35%;bottom:auto;background:radial-gradient(closest-side,rgba(255,122,26,.32),transparent)}
+.uq-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.uq-i{position:relative;display:grid;place-items:center;width:68px;height:68px;color:#fff;animation:benBob 6s ease-in-out infinite;rotate:-6deg;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.u2 .uq-i{animation-delay:-1.5s;rotate:6deg}.u3 .uq-i{animation-delay:-3s}.u4 .uq-i{animation-delay:-4.5s;rotate:6deg}
+.uq-i::before{content:"";position:absolute;left:-6px;top:-6px;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFD2A8 0 6%,#FFA35E 26%,#FF7A1A 58%,#B84A05 100%);box-shadow:0 0 26px -4px rgba(255,122,26,.65)}
+.uq-i::after{content:"";position:absolute;inset:0;border-radius:30%;background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12)),rgba(38,32,29,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.18)}
+.uq-svg{position:relative;z-index:1;width:36px;height:36px;overflow:visible}
+.uq-tag{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;font:800 11px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#FF9A4D;background:rgba(255,122,26,.14);box-shadow:inset 0 0 0 1px rgba(255,122,26,.35)}
+.uq-dot{width:7px;height:7px;border-radius:50%;background:#FF4D4D;animation:uqLive 1.4s ease-in-out infinite}
+.uqc .h3{margin:0;font:800 clamp(21px,2.2vw,26px)/1.12 Manrope,sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.uqc .p{margin:0;font:500 15.5px/1.5 Manrope,sans-serif;color:#A9A29B}
+.uqc .p b{font-weight:700;color:#fff}
+.uq-live{animation:uqLive 1.4s ease-in-out infinite;transform-origin:37px 9px;transform-box:view-box}
+.uq-play{animation:uqPulse 2.8s ease-in-out infinite;transform-origin:25px 21.5px;transform-box:view-box}
+.uq-spin{animation:uqSpin 14s linear infinite;transform-origin:24px 20.4px;transform-box:view-box}
+.uq-spin2{animation:uqSpin 5s cubic-bezier(.6,0,.3,1) infinite;transform-origin:24px 24px;transform-box:view-box}
+.uq-chk{stroke-dasharray:24;animation:uqDraw 3.2s ease-in-out infinite}
+.uq-scan{animation:uqScan 2.6s ease-in-out infinite;opacity:.9}
+@keyframes uqLive{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@keyframes uqPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes uqSpin{to{transform:rotate(360deg)}}
+@keyframes uqDraw{0%{stroke-dashoffset:24}35%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-24}}
+@keyframes uqScan{0%{transform:translateY(0);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateY(22px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.uq-i,.uq-dot,.uq-live,.uq-play,.uq-spin,.uq-spin2,.uq-chk,.uq-scan{animation:none}}
+@media (max-width:980px){.uqg{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
+@media (max-width:640px){.uqg{gap:16px}.uqc{padding:22px 20px 24px;border-radius:24px;gap:10px}.uqc>.ben-bg{clip-path:inset(0 round 24px)}.uq-i{width:58px;height:58px}.uq-svg{width:31px;height:31px}.uqc .h3{font-size:21px}.uqc .p{font-size:14.5px}.uq-tag{font-size:10.5px;padding:7px 11px}}
 @media (prefers-reduced-motion:reduce){.st-b,.st-o,.st-n,.st-mer{animation:none}}
 @media (max-width:980px){.stg{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
 @media (max-width:640px){.stg{gap:34px;margin-top:10px}.stc{min-height:0;border-radius:24px}.stc>.ben-bg{clip-path:inset(0 round 24px)}.s1 .st-v{clip-path:inset(0 -200% 0 0 round 24px 0 0 24px)}.s3 .st-v{clip-path:inset(-40% 0 0 -200% round 0 24px 24px 0)}
@@ -1300,6 +1332,38 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 </div>
 </section>
 
+<section id="unik" class="s light">
+<div class="wrap">
+<div class="sh" style="align-items: center; text-align: center"><h2 class="h2">Такого нигде нет. Даже можешь не&nbsp;искать</h2></div>
+<div class="uqg">
+<article class="uqc u1">
+<div class="ben-bg" aria-hidden="true"></div>
+<div class="uq-top"><span class="uq-i" aria-hidden="true"><svg class="uq-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="25" rx="4"/><path d="M17 41h14M24 34v7"/><path class="uq-play" d="m21 16.5 8 5-8 5z" fill="currentColor"/><circle class="uq-live" cx="37" cy="9" r="5" fill="#FF4D4D" stroke="#151312" stroke-width="2.5"/></svg></span><span class="uq-tag"><i class="uq-dot"></i>Live</span></div>
+<h3 class="h3">Онлайн-практика с&nbsp;кураторами</h3>
+<p class="p">Учим тебя <b>мышлению арбитражника</b>, а&nbsp;не&nbsp;просто тыкать кнопки. Соберём <b>индивидуальную стратегию</b> до&nbsp;начала практики и&nbsp;через месяц после старта.</p>
+</article>
+<article class="uqc u2">
+<div class="ben-bg" aria-hidden="true"></div>
+<div class="uq-top"><span class="uq-i" aria-hidden="true"><svg class="uq-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="uq-spin" d="M24 4.5l4.3 3.2 5.3-.4 1.6 5.1 4.5 2.9-1.6 5.1 1.6 5.1-4.5 2.9-1.6 5.1-5.3-.4L24 36.3l-4.3-3.2-5.3.4-1.6-5.1-4.5-2.9 1.6-5.1-1.6-5.1 4.5-2.9 1.6-5.1 5.3.4z"/><path class="uq-chk" d="m17.5 20.5 4.6 4.6 8.6-9.2"/><path d="m16 35-3 9 5.5-2.5L22 45l2-6M32 35l3 9-5.5-2.5L26 45l-2-6"/></svg></span><span class="uq-tag">Без залога и&nbsp;с&nbsp;ним</span></div>
+<h3 class="h3">Статус мейкера на&nbsp;любых биржах</h3>
+<p class="p">Научу получать статус на&nbsp;всех <b>хайповых и&nbsp;основных биржах</b>&nbsp;— <b>даже если у&nbsp;тебя новый аккаунт</b>.</p>
+</article>
+<article class="uqc u3">
+<div class="ben-bg" aria-hidden="true"></div>
+<div class="uq-top"><span class="uq-i" aria-hidden="true"><svg class="uq-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="uq-spin2"><path d="M40 24a16 16 0 1 1-4.7-11.3"/><path d="M36.5 5.5v8h-8"/></g><path d="M20 33V15h6.5a5 5 0 0 1 0 10H17M17 29.5h11"/></svg></span><span class="uq-tag">По договору</span></div>
+<h3 class="h3">Заработок по&nbsp;гарантии</h3>
+<p class="p">Если ты&nbsp;делаешь всё, что мы&nbsp;говорим, и&nbsp;всё равно не&nbsp;зарабатываешь&nbsp;— <b>я&nbsp;верну тебе деньги</b>. Это прописано в&nbsp;нашем договоре.</p>
+</article>
+<article class="uqc u4">
+<div class="ben-bg" aria-hidden="true"></div>
+<div class="uq-top"><span class="uq-i" aria-hidden="true"><svg class="uq-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 8 10v11c0 10.2 6.8 19.2 16 22 9.2-2.8 16-11.8 16-22V10z"/><path class="uq-chk" d="m16.5 23.5 5.3 5.3 9.7-10.3"/><path class="uq-scan" d="M10 14h28" stroke="#FFB27A" stroke-width="2"/></svg></span><span class="uq-tag">Доказано</span></div>
+<h3 class="h3">Защита от&nbsp;мошенников перед сделкой</h3>
+<p class="p">По&nbsp;моему методу <b>проверяешь контрагента до&nbsp;сделки</b>. Научу сберегать свои средства даже во&nbsp;время спора&nbsp;— через техподдержку. <b>Мошенник останется без&nbsp;шансов.</b></p>
+</article>
+</div>
+</div>
+</section>
+
 <section id="tarify" class="s light">
 <img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 110px; left: -36px; top: 220px; --r: 18deg">
 <img width="450" height="450" src="img/coin.webp" alt="" aria-hidden="true" class="coin deco" style="width: 80px; right: -20px; top: 60%; --r: -16deg; filter: blur(1.5px); opacity: 0.7">
@@ -1427,6 +1491,6 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 </div>
 </footer>
 </div>
-<script src="app.js?v=15" defer></script>
+<script src="app.js?v=16" defer></script>
 </body>
 </html>
