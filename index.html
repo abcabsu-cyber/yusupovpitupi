@@ -268,15 +268,23 @@ html{scroll-behavior:smooth}
 .ftr-docs a{display:block;padding:6px 0;color:#C9C9CE;text-decoration:none}
 .ftr-docs a:hover{color:#FF9A4D}
 .ftr-risk{margin:40px 0 0;font-size:13px;color:#77777E}
-.ab-sub{margin:10px 0 0;font:600 16px/1.45 Manrope,sans-serif;color:#E0600A}
-.ab-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ab-stats>div{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid rgba(20,18,16,.08);box-shadow:0 10px 30px rgba(20,18,16,.05)}
-.ab-stats b{font:800 clamp(19px,2.2vw,26px)/1.1 Manrope,sans-serif;letter-spacing:-.02em;color:#141210}
-.ab-stats span{font:500 13.5px/1.35 Manrope,sans-serif;color:#6C6663}
-.ab-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.ab-list li{position:relative;padding-left:30px;font:600 15.5px/1.45 Manrope,sans-serif;color:#141210}
-.ab-list li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#FF7A1A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E") center/12px no-repeat}
-.ab-end{margin:0;max-width:640px;font:400 16px/1.55 Manrope,sans-serif;color:#5F5F66}
+#avtor .a-photo.a-full{aspect-ratio:4/5;border-radius:28px;background:#9c9a98;box-shadow:0 30px 70px -30px rgba(20,18,16,.45),0 0 0 1px rgba(20,18,16,.06)}
+#avtor .a-photo.a-full::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none}
+.ab-sub{margin:8px 0 0;font:600 14px/1.45 Manrope,sans-serif;color:#E0600A}
+#avtor .lead{font-size:15px;line-height:1.55;max-width:560px}
+.ab-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px}
+.ab-stats>div{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(38,34,36,.92),rgba(16,15,17,.96));border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 30px -16px rgba(20,18,16,.55),inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ab-stats>div::before{content:"";position:absolute;left:-30%;top:-60%;width:90%;height:140%;background:radial-gradient(closest-side,rgba(255,122,26,.32),transparent);pointer-events:none}
+.ab-stats b,.ab-stats span{position:relative}
+.ab-stats b{font:800 18px/1.15 Manrope,sans-serif;letter-spacing:-.01em;color:#fff}
+.ab-stats span{font:500 12.5px/1.35 Manrope,sans-serif;color:#A1A1A8}
+.ab-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.ab-list li{position:relative;padding-left:24px;font:600 14px/1.45 Manrope,sans-serif;color:#141210}
+.ab-list li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#FF7A1A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E") center/10px no-repeat}
+.ab-end{margin:0;max-width:560px;font:400 14px/1.55 Manrope,sans-serif;color:#5F5F66}
+#avtor .a-grid>div:last-child{gap:16px!important}
+#avtor .sh{margin-bottom:0!important;gap:0}
+@media(max-width:760px){#avtor .a-photo.a-full{aspect-ratio:4/5;max-width:440px;width:100%;margin:0 auto}}
 @media(max-width:760px){.ftr-g{grid-template-columns:minmax(0,1fr)}}
 
 /* modal */
@@ -1506,7 +1514,7 @@ img.sk[aria-hidden="true"],img.sk.bo,img.sk.coin,img.sk.who-c{animation-name:non
 
 <section id="avtor" class="s light">
 <div class="wrap a-grid">
-<div class="a-photo"><div class="halo" aria-hidden="true"></div><img width="608" height="1101" src="img/a-author.webp" alt="Ибрахим Юсупов" style="position: absolute; left: 50%; top: 7%; width: 80%; transform: translateX(-50%)"></div>
+<div class="a-photo a-full"><img width="864" height="1152" src="img/a-author-full.webp" alt="Ибрахим Юсупов" loading="lazy" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%"></div>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <div class="sh" style="align-items: flex-start"><h2 class="h2">Ибрахим Юсупов</h2><p class="ab-sub">В P2P-арбитраже с&nbsp;2022 года. Руководитель собственной P2P-команды</p></div>
 <p class="lead">Пришёл в&nbsp;P2P с&nbsp;опытом в&nbsp;маркетинге, работе с&nbsp;крупными клиентами и&nbsp;обучении людей. Прошёл путь от&nbsp;ученика до&nbsp;руководителя своей команды&nbsp;— и&nbsp;до&nbsp;сих пор сам работаю на&nbsp;рынке.</p>
